@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>NovaTrade × TikTok — Formation Officielle</title>
+<meta name="theme-color" content="#06080F"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="NovaTrade Formation"/>
+<link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;NovaTrade Formation&quot;,&quot;short_name&quot;:&quot;NovaTrade&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;%2306080F&quot;,&quot;theme_color&quot;:&quot;%2306080F&quot;}"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#06080F;--surface:#0D0F1C;--card:rgba(255,255,255,0.04);
+  --blue:#4F7EF7;--blue2:#7B9FFF;--violet:#8B5CF6;--violet2:#A78BFA;
+  --bd:rgba(79,126,247,0.1);--bb:rgba(79,126,247,0.25);
+  --vd:rgba(139,92,246,0.1);--vb:rgba(139,92,246,0.25);
+  --gold:#E8B94F;--gd:rgba(232,185,79,0.1);--gb:rgba(232,185,79,0.25);
+  --white:#F0EDE6;--muted:#556;--muted2:#889;
+  --green:#1FCE7C;--red:#FF4D6A;
+  --border:rgba(255,255,255,0.07);
+  --fn:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+html,body{background:var(--bg);color:var(--white);font-family:var(--fn);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:rgba(79,126,247,0.35);border-radius:2px;}
+
+/* ─────────────────────────────────────
+   SCREENS  (only .active shows)
+───────────────────────────────────── */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+#s-cover.active,#s-complete.active{display:flex;}#s-community.active,#s-updates.active,#s-quiz.active{display:block;}
+
+/* ─────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes logoIn{0%{opacity:0;transform:scale(.5) rotate(-10deg);}65%{transform:scale(1.06) rotate(1.5deg);}100%{opacity:1;transform:scale(1) rotate(0deg);}}
+@keyframes glow{0%,100%{box-shadow:0 0 28px rgba(79,126,247,.3),0 0 56px rgba(139,92,246,.12);}50%{box-shadow:0 0 48px rgba(79,126,247,.5),0 0 96px rgba(139,92,246,.22);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+@keyframes reveal{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─────────────────────────────────────
+   GLOBAL PROGRESS BAR (fixed top)
+───────────────────────────────────── */
+#gbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:300;background:transparent;pointer-events:none;}
+#gfill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .5s ease;box-shadow:0 0 8px rgba(79,126,247,.6);}
+#gchip{position:fixed;top:6px;right:8px;z-index:301;font-size:.58rem;font-weight:800;color:var(--blue2);background:rgba(6,8,15,.95);border:1px solid var(--bb);border-radius:6px;padding:.15rem .45rem;opacity:0;transition:opacity .4s;pointer-events:none;}
+#gchip.on{opacity:1;}
+
+/* ─────────────────────────────────────
+   SHARED HEADER BAR
+───────────────────────────────────── */
+.hbar{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:50;}
+.hbar-title{flex:1;font-weight:800;font-size:.95rem;}
+.back{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted2);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+.back:hover{border-color:var(--bb);color:var(--blue2);}
+.icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:border-color .2s;}
+.icon-btn:hover{border-color:var(--bb);}
+
+/* ─────────────────────────────────────
+   S-COVER
+───────────────────────────────────── */
+#s-cover{
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem 1.5rem 3.5rem;text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 110% 65% at 50% -5%,rgba(79,126,247,.16),transparent 60%),
+    radial-gradient(ellipse 70% 45% at 95% 100%,rgba(139,92,246,.1),transparent 55%),
+    var(--bg);
+}
+#s-cover::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(79,126,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,126,247,.04) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 35%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 35%,transparent 100%);
+}
+.cv-parts{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.cv-p{position:absolute;border-radius:50%;animation:floatY linear infinite;}
+
+.cv-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(79,126,247,.1);border:1px solid var(--bb);border-radius:999px;padding:.28rem .9rem;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:1.6rem;opacity:0;animation:reveal .5s .25s ease forwards;}
+.cv-logo{position:relative;margin-bottom:1.6rem;opacity:0;animation:logoIn .8s .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+.cv-ring{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,rgba(79,126,247,.15),rgba(139,92,246,.15));border:2px solid rgba(79,126,247,.32);display:flex;align-items:center;justify-content:center;margin:0 auto;animation:glow 3s 1.3s ease-in-out infinite;}
+.cv-ring svg{width:52px;height:52px;}
+.cv-brand{margin-top:.6rem;font-size:.95rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase;background:linear-gradient(135deg,var(--blue2),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cv-ebook{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:.65rem;opacity:0;animation:reveal .5s .8s ease forwards;}
+.cv-title{font-size:clamp(2.1rem,8.5vw,2.9rem);font-weight:900;line-height:1.1;margin-bottom:.55rem;opacity:0;animation:reveal .6s .9s ease forwards;}
+.cv-title .nt{background:linear-gradient(135deg,var(--blue2),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cv-title .sep{color:rgba(255,255,255,.2);margin:0 .15rem;}
+.cv-sub{font-size:.87rem;color:var(--muted2);line-height:1.75;max-width:295px;margin:0 auto 1.4rem;opacity:0;animation:reveal .5s 1.1s ease forwards;}
+.cv-chips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-bottom:1.4rem;opacity:0;animation:reveal .5s 1.25s ease forwards;}
+.cv-chip{font-size:.67rem;font-weight:600;padding:.26rem .72rem;border-radius:999px;background:rgba(79,126,247,.1);color:var(--blue2);border:1px solid var(--bb);}
+.cv-chip.v{background:var(--vd);color:var(--violet2);border-color:var(--vb);}
+
+.cv-form{width:100%;max-width:320px;margin:0 auto .75rem;opacity:0;animation:reveal .5s 1.35s ease forwards;}
+.cv-label{font-size:.7rem;color:var(--muted2);font-weight:600;margin-bottom:.45rem;display:block;text-align:left;}
+.cv-input{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--bb);border-radius:12px;padding:.82rem .95rem;color:var(--white);font-family:var(--fn);font-size:.88rem;outline:none;transition:border-color .2s,background .2s;}
+.cv-input:focus{border-color:var(--blue);background:rgba(79,126,247,.07);}
+.cv-input::placeholder{color:var(--muted);}
+.cv-btn{width:100%;max-width:310px;padding:1.05rem;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-weight:900;font-size:.97rem;border:none;cursor:pointer;font-family:var(--fn);box-shadow:0 4px 28px rgba(79,126,247,.35);transition:transform .2s,box-shadow .2s;opacity:0;animation:reveal .5s 1.7s ease forwards;}
+.cv-btn:hover{transform:translateY(-2px);box-shadow:0 6px 38px rgba(79,126,247,.5);}
+.cv-btn:active{transform:scale(.98);}
+.cv-author{margin-top:.9rem;font-size:.65rem;color:var(--muted);opacity:0;animation:reveal .4s 1.9s ease forwards;}
+.cv-author strong{color:var(--blue2);}
+
+/* ─────────────────────────────────────
+   S-TOC  (table des matières)
+───────────────────────────────────── */
+#s-toc{background:var(--bg);}
+.toc-body{padding:1.1rem 1.1rem 3rem;max-width:580px;margin:0 auto;}
+.toc-intro{background:linear-gradient(135deg,rgba(79,126,247,.08),rgba(139,92,246,.04));border:1px solid var(--bb);border-radius:15px;padding:1.1rem;margin-bottom:1.1rem;}
+.toc-intro-lbl{font-size:.6rem;color:var(--blue2);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.3rem;}
+.toc-intro-name{font-size:1rem;font-weight:800;margin-bottom:.15rem;}
+.toc-intro-sub{font-size:.75rem;color:var(--muted2);line-height:1.55;}
+.toc-pbar{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:.85rem 1rem;margin-bottom:1.1rem;}
+.tpb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.tpb-lbl{font-size:.7rem;font-weight:700;}
+.tpb-pct{font-size:.7rem;font-weight:800;color:var(--blue2);}
+.tpb-track{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.tpb-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:3px;transition:width .5s ease;}
+.toc-sec-lbl{font-size:.6rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.7rem;}
+.toc-row{display:flex;gap:.85rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:.85rem .95rem;margin-bottom:.5rem;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden;}
+.toc-row:hover{border-color:var(--bb);background:rgba(79,126,247,.03);}
+.toc-row.done{border-color:rgba(31,206,124,.3);background:rgba(31,206,124,.03);}
+.toc-row.locked{opacity:.38;cursor:default;}
+.toc-row.locked:hover{border-color:var(--border);background:var(--card);}
+.toc-num{width:33px;height:33px;border-radius:9px;flex-shrink:0;background:var(--bd);border:1px solid var(--bb);display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800;color:var(--blue2);}
+.toc-row.done .toc-num{background:rgba(31,206,124,.1);border-color:rgba(31,206,124,.3);color:var(--green);}
+.toc-row.locked .toc-num{background:rgba(255,255,255,.04);border-color:transparent;color:var(--muted);}
+.toc-info{flex:1;min-width:0;}
+.toc-mod-lbl{font-size:.58rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.1rem;}
+.toc-mod-name{font-weight:700;font-size:.85rem;line-height:1.3;}
+.toc-mod-meta{font-size:.65rem;color:var(--muted2);margin-top:.15rem;}
+.toc-arr{color:var(--muted);font-size:.82rem;flex-shrink:0;}
+.toc-row.done .toc-arr{color:var(--green);}
+.toc-strip{position:absolute;bottom:0;left:0;height:2px;background:var(--green);width:100%;}
+
+/* ─────────────────────────────────────
+   S-LESSON
+───────────────────────────────────── */
+#s-lesson{background:var(--bg);}
+.les-mod-lbl{font-size:.6rem;color:var(--blue2);text-transform:uppercase;letter-spacing:.1em;}
+.les-title{font-weight:800;font-size:.87rem;flex:1;}
+.les-body{padding:1.2rem 1.2rem 2rem;max-width:590px;margin:0 auto;}
+.page-num{font-size:.58rem;color:var(--muted);text-align:right;margin-bottom:.7rem;padding-top:.4rem;border-top:1px solid var(--border);}
+
+/* content blocks */
+.l-tag{display:inline-block;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;padding:.17rem .5rem;border-radius:4px;margin-bottom:.6rem;}
+.l-tag-intro{background:var(--bd);color:var(--blue2);}
+.l-tag-key{background:var(--vd);color:var(--violet2);}
+.l-tag-exo{background:rgba(255,77,106,.12);color:var(--red);}
+.l-tag-tip{background:rgba(31,206,124,.12);color:var(--green);}
+.l-h1{font-size:1.28rem;font-weight:900;line-height:1.2;margin-bottom:.5rem;}
+.l-h2{font-size:.98rem;font-weight:800;margin:1.35rem 0 .55rem;}
+.l-p{font-size:.83rem;color:#C8C4BC;line-height:1.82;margin-bottom:.9rem;}
+.l-bold{color:var(--white);font-weight:700;}
+.l-gold{color:var(--gold);font-weight:700;}
+.l-highlight{background:rgba(79,126,247,.08);border:1px solid rgba(79,126,247,.22);border-radius:12px;padding:1rem 1.1rem;margin:1rem 0;}
+.l-highlight-title{font-size:.7rem;color:var(--blue2);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.45rem;}
+.l-highlight-text{font-size:.82rem;color:#DDD;line-height:1.75;}
+.l-list{margin:.4rem 0 .9rem;}
+.l-item{display:flex;gap:.55rem;margin-bottom:.5rem;align-items:flex-start;}
+.l-item-dot{width:20px;height:20px;border-radius:50%;background:var(--gd);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:var(--gold);flex-shrink:0;margin-top:1px;}
+.l-item-text{font-size:.82rem;color:#C8C4BC;line-height:1.5;}
+.l-quote{border-left:3px solid var(--gold);padding:.75rem .95rem;background:rgba(232,185,79,.05);border-radius:0 9px 9px 0;margin:.9rem 0;}
+.l-quote-text{font-size:.84rem;color:var(--white);line-height:1.65;font-style:italic;}
+.l-divider{height:1px;background:var(--border);margin:1.4rem 0;}
+.l-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.05rem;margin:.75rem 0;}
+.l-card-title{font-weight:700;font-size:.87rem;margin-bottom:.55rem;}
+.l-example{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:9px;padding:.75rem;font-size:.79rem;color:#bbb;line-height:1.6;margin:.5rem 0;font-style:italic;}
+.l-warn{background:rgba(255,77,106,.08);border:1px solid rgba(255,77,106,.2);border-radius:12px;padding:.95rem;margin:.95rem 0;}
+.l-warn-title{color:var(--red);font-weight:700;font-size:.79rem;margin-bottom:.35rem;}
+.l-warn-text{font-size:.79rem;color:#C8C4BC;line-height:1.65;}
+
+/* EXERCISE */
+.exo-wrap{background:linear-gradient(135deg,rgba(255,77,106,.07),rgba(255,77,106,.02));border:1px solid rgba(255,77,106,.25);border-radius:15px;padding:1.25rem;margin:1.4rem 0;}
+.exo-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;}
+.exo-icon{font-size:1.15rem;}
+.exo-title{font-weight:800;font-size:.93rem;color:var(--red);}
+.exo-desc{font-size:.81rem;color:#C8C4BC;line-height:1.7;margin-bottom:.9rem;}
+.exo-task{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:.75rem;margin-bottom:.65rem;}
+.exo-task-num{font-size:.63rem;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:.28rem;}
+.exo-task-text{font-size:.81rem;color:var(--white);line-height:1.5;}
+.exo-input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:.78rem;color:var(--white);font-family:var(--fn);font-size:.81rem;resize:vertical;min-height:78px;margin-top:.45rem;outline:none;transition:border-color .2s;}
+.exo-input:focus{border-color:rgba(255,77,106,.5);}
+.exo-input::placeholder{color:var(--muted);}
+.exo-btn{padding:.65rem 1.3rem;background:var(--red);color:#fff;border:none;border-radius:9px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:var(--fn);margin-top:.65rem;}
+.exo-btn:active{opacity:.8;}
+.exo-ok{color:var(--green);font-size:.76rem;font-weight:700;margin-top:.45rem;display:none;}
+
+/* NOTES */
+.notes-wrap{background:rgba(79,126,247,.06);border:1px solid rgba(79,126,247,.2);border-radius:15px;padding:1.15rem;margin:1.4rem 0;}
+.notes-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;}
+.notes-icon{font-size:1.05rem;}
+.notes-title{font-weight:700;font-size:.86rem;color:var(--blue2);}
+.notes-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(79,126,247,.2);border-radius:9px;padding:.78rem;color:var(--white);font-family:var(--fn);font-size:.81rem;resize:vertical;min-height:88px;outline:none;transition:border-color .2s;}
+.notes-input:focus{border-color:rgba(79,126,247,.5);}
+.notes-input::placeholder{color:var(--muted);}
+.notes-save{padding:.58rem 1.15rem;background:rgba(79,126,247,.2);color:var(--blue2);border:1px solid rgba(79,126,247,.3);border-radius:8px;font-weight:700;font-size:.76rem;cursor:pointer;font-family:var(--fn);margin-top:.55rem;}
+.notes-saved{font-size:.7rem;color:var(--green);font-weight:700;margin-left:.75rem;display:none;}
+
+/* LESSON NAV */
+.les-nav{display:flex;gap:.75rem;padding:1.1rem;max-width:590px;margin:0 auto;}
+.nav-prev{flex:1;padding:.88rem;border-radius:12px;background:transparent;border:1px solid var(--border);color:var(--muted2);font-weight:700;font-size:.84rem;cursor:pointer;font-family:var(--fn);}
+.nav-next{flex:2;padding:.88rem;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-weight:900;font-size:.87rem;cursor:pointer;border:none;font-family:var(--fn);}
+.nav-finish{flex:2;padding:.88rem;border-radius:12px;background:linear-gradient(135deg,var(--green),#0FA858);color:#07070F;font-weight:900;font-size:.87rem;cursor:pointer;border:none;font-family:var(--fn);}
+
+/* ─────────────────────────────────────
+   S-NOTES  (global notes screen)
+───────────────────────────────────── */
+#s-notes{background:var(--bg);}
+.notes-list{padding:1.1rem;}
+.notes-mod-block{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.05rem;margin-bottom:.85rem;}
+.nmb-title{font-weight:700;font-size:.86rem;margin-bottom:.55rem;color:var(--blue2);}
+.nmb-text{font-size:.81rem;color:var(--muted2);line-height:1.6;font-style:italic;}
+.nmb-empty{font-size:.76rem;color:var(--muted);font-style:italic;}
+
+/* ─────────────────────────────────────
+   S-COMPLETE  (certificat)
+───────────────────────────────────── */
+#s-complete{
+  flex-direction:column;align-items:center;
+  padding:0 1.5rem 4rem;text-align:center;
+  background:
+    radial-gradient(ellipse 95% 55% at 50% 0%,rgba(79,126,247,.14),transparent 55%),
+    radial-gradient(ellipse 55% 38% at 95% 100%,rgba(139,92,246,.08),transparent 50%),
+    var(--bg);
+}
+.cert-bar{width:calc(100% + 3rem);margin-left:-1.5rem;background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;gap:.8rem;margin-bottom:2.2rem;position:sticky;top:0;z-index:50;}
+.cert-bar-title{flex:1;font-weight:800;font-size:.95rem;}
+.cert-trophy{font-size:3.2rem;margin-bottom:.7rem;animation:floatY 3s ease-in-out infinite;}
+.cert-congrats{font-size:.62rem;text-transform:uppercase;letter-spacing:.2em;font-weight:700;color:var(--green);margin-bottom:.28rem;}
+.cert-title{font-size:1.55rem;font-weight:900;margin-bottom:.4rem;}
+.cert-sub{font-size:.82rem;color:var(--muted2);line-height:1.75;max-width:290px;margin:0 auto 1.4rem;}
+.cert-pill{display:inline-flex;gap:.5rem;align-items:center;background:rgba(31,206,124,.1);border:1px solid rgba(31,206,124,.25);border-radius:9px;padding:.48rem .85rem;margin-bottom:1.4rem;font-size:.78rem;font-weight:700;color:var(--green);}
+.cert-card{width:100%;max-width:350px;background:linear-gradient(135deg,rgba(79,126,247,.08),rgba(139,92,246,.06));border:1px solid rgba(79,126,247,.3);border-radius:18px;padding:1.8rem 1.4rem;margin-bottom:1.8rem;position:relative;overflow:hidden;}
+.cert-card::after{content:'✦';position:absolute;top:.75rem;right:.95rem;font-size:1.1rem;color:rgba(79,126,247,.18);}
+.cert-shim{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.04) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 4s linear infinite;pointer-events:none;}
+.cert-lbl{font-size:.54rem;color:var(--blue2);text-transform:uppercase;letter-spacing:.22em;font-weight:700;margin-bottom:.55rem;}
+.cert-div{height:1px;background:linear-gradient(90deg,transparent,rgba(79,126,247,.3),transparent);margin:.72rem 0;}
+.cert-by{font-size:.62rem;color:var(--muted2);margin-bottom:.18rem;}
+.cert-recipient{font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,var(--blue2),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.28rem;}
+.cert-course{font-size:.8rem;color:var(--white);font-weight:600;margin-bottom:.28rem;}
+.cert-details{font-size:.68rem;color:var(--muted2);}
+.cert-date{font-size:.64rem;color:var(--muted);margin-top:.45rem;}
+.cert-sig{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:.65rem;}
+.cert-sig-orb{width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:900;color:#fff;}
+.cert-sig-name{font-size:.76rem;font-weight:800;color:var(--white);text-align:left;}
+.cert-sig-role{font-size:.58rem;color:var(--muted2);}
+.cert-note{font-size:.79rem;color:var(--muted2);max-width:290px;line-height:1.75;margin-bottom:1.4rem;}
+.cert-restart{padding:.85rem 1.9rem;border-radius:11px;background:var(--card);border:1px solid var(--border);color:var(--muted2);font-weight:700;cursor:pointer;font-family:var(--fn);font-size:.84rem;}
+
+/* ─────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────── */
+@media(max-width:375px){.cv-title{font-size:1.85rem;}.l-h1{font-size:1.1rem;}}
+@media print{
+  #gbar,#gchip,.cert-bar,.cert-note,.cert-restart,div[style*="display:flex;gap:.7rem"]{display:none!important;}
+  body,html{background:#fff!important;color:#000!important;}
+  .cert-card{border:2px solid #ccc!important;background:#f8f9ff!important;}
+  .cert-recipient{-webkit-text-fill-color:#2244AA!important;color:#2244AA!important;}
+  .cert-lbl,.cert-by,.cert-course,.cert-details,.cert-date{color:#333!important;}
+}
+
+@keyframes cffall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.cv-input:focus{border-color:var(--blue);background:rgba(79,126,247,.07);box-shadow:0 0 0 3px rgba(79,126,247,.12);}
+.cv-input.invalid{border-color:var(--red)!important;background:rgba(255,77,106,.05);}
+
+
+/* ── GRAIN OVERLAY (inspiré design gospel) ── */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px;}
+
+/* ── HEADER BLUR AMÉLIORÉ ── */
+.hbar{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+
+/* ─────────────────────────────────────
+   S-QUIZ
+───────────────────────────────────── */
+#s-quiz{background:var(--bg);}
+.quiz-header{background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:50;}
+.quiz-header-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.quiz-body{padding:1.2rem 1.2rem 3rem;max-width:590px;margin:0 auto;}
+.quiz-intro{background:linear-gradient(135deg,rgba(79,126,247,.09),rgba(139,92,246,.04));border:1px solid rgba(79,126,247,.22);border-radius:15px;padding:1.1rem;margin-bottom:1.3rem;text-align:center;}
+.quiz-intro-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(79,126,247,.12);border:1px solid var(--bb);border-radius:999px;padding:.22rem .75rem;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:.6rem;}
+.quiz-intro-title{font-size:1.1rem;font-weight:900;margin-bottom:.3rem;}
+.quiz-intro-sub{font-size:.76rem;color:var(--muted2);line-height:1.6;}
+.quiz-q-block{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:.9rem;transition:border-color .2s;}
+.quiz-q-block.answered{border-color:rgba(79,126,247,.3);}
+.quiz-q-num{font-size:.58rem;color:var(--blue2);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.45rem;}
+.quiz-q-text{font-size:.87rem;font-weight:700;line-height:1.45;margin-bottom:.8rem;color:var(--white);}
+.quiz-opts{display:flex;flex-direction:column;gap:.45rem;}
+.quiz-opt{display:flex;align-items:center;gap:.65rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:.7rem .85rem;cursor:pointer;transition:all .2s;min-height:44px;}
+.quiz-opt:hover{border-color:var(--bb);background:rgba(79,126,247,.05);}
+.quiz-opt.selected{border-color:var(--blue);background:rgba(79,126,247,.1);}
+.quiz-opt.correct{border-color:var(--green)!important;background:rgba(31,206,124,.1)!important;}
+.quiz-opt.wrong{border-color:var(--red)!important;background:rgba(255,77,106,.08)!important;}
+.quiz-opt-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.quiz-opt.selected .quiz-opt-radio{border-color:var(--blue);background:var(--blue);}
+.quiz-opt.correct .quiz-opt-radio{border-color:var(--green);background:var(--green);}
+.quiz-opt.wrong .quiz-opt-radio{border-color:var(--red);background:var(--red);}
+.quiz-opt-radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;display:none;}
+.quiz-opt.selected .quiz-opt-radio::after,.quiz-opt.correct .quiz-opt-radio::after,.quiz-opt.wrong .quiz-opt-radio::after{display:block;}
+.quiz-opt-text{font-size:.82rem;color:#C8C4BC;line-height:1.4;flex:1;}
+.quiz-opt.selected .quiz-opt-text{color:var(--white);}
+.quiz-submit-area{margin-top:1.2rem;}
+.quiz-submit-btn{width:100%;padding:1rem;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-weight:900;font-size:.95rem;border:none;cursor:pointer;font-family:var(--fn);box-shadow:0 4px 24px rgba(79,126,247,.3);transition:transform .2s,box-shadow .2s;}
+.quiz-submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 32px rgba(79,126,247,.45);}
+.quiz-submit-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.quiz-result{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:1.2rem;margin-top:1.2rem;text-align:center;display:none;}
+.quiz-result.show{display:block;animation:reveal .4s ease forwards;}
+.quiz-result.pass{border-color:rgba(31,206,124,.4);background:rgba(31,206,124,.05);}
+.quiz-result.fail{border-color:rgba(255,77,106,.35);background:rgba(255,77,106,.05);}
+.quiz-result-icon{font-size:2.2rem;margin-bottom:.5rem;}
+.quiz-result-title{font-size:1.05rem;font-weight:900;margin-bottom:.28rem;}
+.quiz-result.pass .quiz-result-title{color:var(--green);}
+.quiz-result.fail .quiz-result-title{color:var(--red);}
+.quiz-result-score{font-size:.78rem;color:var(--muted2);margin-bottom:.9rem;}
+.quiz-result-btn{padding:.85rem 1.7rem;border-radius:11px;font-weight:800;font-size:.87rem;border:none;cursor:pointer;font-family:var(--fn);}
+.quiz-result-btn.go{background:linear-gradient(135deg,var(--green),#0FA858);color:#07070F;}
+.quiz-result-btn.retry{background:rgba(255,77,106,.15);border:1px solid rgba(255,77,106,.35);color:var(--red);}
+
+/* ─────────────────────────────────────
+   S-COMMUNITY
+───────────────────────────────────── */
+#s-community{background:var(--bg);}
+.comm-body{padding:1.2rem 1.2rem 3rem;max-width:590px;margin:0 auto;}
+.comm-hero{background:linear-gradient(135deg,rgba(31,206,124,.09),rgba(79,126,247,.05));border:1px solid rgba(31,206,124,.22);border-radius:18px;padding:1.5rem 1.2rem;margin-bottom:1.2rem;text-align:center;}
+.comm-hero-emoji{font-size:2.5rem;margin-bottom:.5rem;}
+.comm-hero-title{font-size:1.15rem;font-weight:900;margin-bottom:.3rem;}
+.comm-hero-sub{font-size:.78rem;color:var(--muted2);line-height:1.65;max-width:280px;margin:0 auto;}
+.comm-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:1.2rem;}
+.comm-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.8rem .5rem;text-align:center;}
+.comm-stat-num{font-size:1.3rem;font-weight:900;color:var(--blue2);}
+.comm-stat-lbl{font-size:.58rem;color:var(--muted2);margin-top:.15rem;}
+.comm-platform{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.8rem;display:flex;align-items:center;gap:.9rem;cursor:pointer;transition:border-color .2s,background .2s;text-decoration:none;}
+.comm-platform:hover{border-color:var(--bb);background:rgba(79,126,247,.03);}
+.comm-platform.whatsapp:hover{border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.04);}
+.comm-platform.telegram:hover{border-color:rgba(0,136,204,.4);background:rgba(0,136,204,.04);}
+.comm-plat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.comm-platform.whatsapp .comm-plat-icon{background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.25);}
+.comm-platform.telegram .comm-plat-icon{background:rgba(0,136,204,.15);border:1px solid rgba(0,136,204,.25);}
+.comm-plat-info{flex:1;}
+.comm-plat-name{font-weight:800;font-size:.88rem;margin-bottom:.15rem;}
+.comm-plat-desc{font-size:.7rem;color:var(--muted2);line-height:1.45;}
+.comm-plat-badge{font-size:.58rem;color:var(--green);font-weight:700;background:rgba(31,206,124,.1);border:1px solid rgba(31,206,124,.2);border-radius:5px;padding:.1rem .4rem;margin-top:.2rem;display:inline-block;}
+.comm-plat-arr{color:var(--muted2);font-size:.85rem;flex-shrink:0;}
+.comm-rules{background:rgba(79,126,247,.06);border:1px solid rgba(79,126,247,.18);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem;}
+.comm-rules-title{font-size:.7rem;color:var(--blue2);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.7rem;}
+.comm-rule-item{display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.5rem;font-size:.79rem;color:#C8C4BC;line-height:1.5;}
+.comm-rule-dot{color:var(--blue2);font-weight:700;flex-shrink:0;margin-top:.05rem;}
+
+/* ─────────────────────────────────────
+   S-UPDATES
+───────────────────────────────────── */
+#s-updates{background:var(--bg);}
+.upd-body{padding:1.2rem 1.2rem 3rem;max-width:590px;margin:0 auto;}
+.upd-current{background:linear-gradient(135deg,rgba(232,185,79,.08),rgba(79,126,247,.04));border:1px solid var(--gb);border-radius:16px;padding:1.2rem;margin-bottom:1.2rem;}
+.upd-version-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem;}
+.upd-ver-badge{background:var(--gold);color:#07070F;font-size:.7rem;font-weight:900;padding:.22rem .65rem;border-radius:6px;letter-spacing:.05em;}
+.upd-status{font-size:.62rem;color:var(--green);font-weight:700;background:rgba(31,206,124,.1);border:1px solid rgba(31,206,124,.22);border-radius:5px;padding:.15rem .45rem;}
+.upd-date{font-size:.68rem;color:var(--muted2);margin-left:auto;}
+.upd-current-title{font-weight:800;font-size:.95rem;margin-bottom:.3rem;}
+.upd-current-sub{font-size:.75rem;color:var(--muted2);line-height:1.6;}
+.upd-section-lbl{font-size:.6rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.7rem;margin-top:1.1rem;}
+.upd-change-item{display:flex;align-items:flex-start;gap:.65rem;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:.8rem .9rem;margin-bottom:.5rem;}
+.upd-change-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem;}
+.upd-change-info{flex:1;}
+.upd-change-title{font-size:.82rem;font-weight:700;margin-bottom:.15rem;}
+.upd-change-desc{font-size:.73rem;color:var(--muted2);line-height:1.5;}
+.upd-change-tag{font-size:.58rem;font-weight:700;padding:.1rem .4rem;border-radius:4px;display:inline-block;margin-top:.25rem;}
+.upd-change-tag.new{background:rgba(79,126,247,.15);color:var(--blue2);}
+.upd-change-tag.improve{background:rgba(232,185,79,.1);color:var(--gold);}
+.upd-change-tag.fix{background:rgba(31,206,124,.1);color:var(--green);}
+.upd-coming{background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.2);border-radius:13px;padding:1rem;margin-top:.3rem;}
+.upd-coming-title{font-size:.7rem;color:var(--violet2);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:.65rem;}
+.upd-coming-item{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:#C8C4BC;margin-bottom:.4rem;}
+.upd-coming-dot{width:5px;height:5px;border-radius:50%;background:var(--violet2);flex-shrink:0;}
+
+/* TOC bottom actions */
+.toc-actions{display:flex;gap:.6rem;padding:0 .5rem 1rem;max-width:580px;margin:0 auto;}
+.toc-action-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.7rem .5rem;cursor:pointer;font-size:.72rem;font-weight:700;color:var(--muted2);transition:all .2s;font-family:var(--fn);}
+.toc-action-btn:hover{border-color:var(--bb);color:var(--blue2);background:rgba(79,126,247,.05);}
+.toc-action-btn .tba-icon{font-size:1rem;}
+
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="gbar"><div id="gfill"></div></div>
+<div id="gchip">0%</div>
+<svg width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    <linearGradient id="lgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F7EF7"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ══════════ COVER ══════════ -->
+<div id="s-cover" class="screen active">
+  <div class="cv-parts" id="cvParts"></div>
+  <div class="cv-badge">✦ NovaTrade Officiel · Édition 2025</div>
+  <div class="cv-logo">
+    <div class="cv-ring">
+      <svg viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="27" stroke="url(#lgGrad)" stroke-width="2"/>
+        <path d="M18 39L30 15L42 39" stroke="url(#lgGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 30H38" stroke="url(#lgGrad)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="cv-brand">NOVA<span style="color:var(--violet2)">TRADE</span></div>
+  </div>
+  <div class="cv-ebook">📘 Formation Digitale Officielle</div>
+  <div class="cv-title"><span class="nt">Nova</span><span class="sep">×</span>TikTok</div>
+  <div class="cv-sub">De 0 à tes premières commissions en 7 modules. Même si tu n'as jamais fait de vidéo.</div>
+  <div class="cv-chips">
+    <span class="cv-chip">🎓 7 Modules</span>
+    <span class="cv-chip v">✏️ Exercices</span>
+    <span class="cv-chip">📜 Certificat</span>
+    <span class="cv-chip v">📱 100% mobile</span>
+  </div>
+
+  <div class="cv-form">
+    <label class="cv-label" for="cvName">Ton prénom <span style="color:var(--red)">*</span></label>
+    <input id="cvName" class="cv-input" type="text" placeholder="Ex : Kofi, Ama, Jean..." maxlength="40" autocomplete="off" style="margin-bottom:.65rem;"/>
+    <label class="cv-label" for="cvEmail">Ton adresse email <span style="color:var(--red)">*</span></label>
+    <input id="cvEmail" class="cv-input" type="email" placeholder="exemple@gmail.com" maxlength="80" autocomplete="email"/>
+    <div id="cvErr" style="display:none;color:var(--red);font-size:.71rem;font-weight:700;margin-top:.5rem;text-align:left;padding:.4rem .5rem;background:rgba(255,77,106,.07);border-radius:7px;border:1px solid rgba(255,77,106,.2);"></div>
+  </div>
+  <button class="cv-btn" onclick="startCover()">🚀 Accéder à ma formation</button>
+  <div class="cv-author">Publié par <strong>NovaTrade Officiel</strong> · Apprends · Partage · Gagne</div>
+</div>
+
+<!-- ══════════ TABLE DES MATIÈRES ══════════ -->
+<div id="s-toc" class="screen">
+  <div class="hbar">
+    <button class="back" onclick="goTo('s-cover')">←</button>
+    <div class="hbar-title">📋 Table des matières</div>
+    <button class="icon-btn" onclick="goTo('s-docs')" title="Ressources">📂</button><button class="icon-btn" onclick="openNotes()" title="Mes notes">📝</button>
+  </div>
+  <div class="toc-body">
+    <div class="toc-intro">
+      <div class="toc-intro-lbl">📘 Formation en cours</div>
+      <div class="toc-intro-name" id="tocGreet">—</div>
+      <div class="toc-intro-sub" id="tocModCount">— modules · Exercices pratiques · Certificat de complétion</div>
+    </div>
+    <div class="toc-pbar">
+      <div class="tpb-top"><span class="tpb-lbl">Progression globale</span><span class="tpb-pct" id="tocPct">0%</span></div>
+      <div class="tpb-track"><div class="tpb-fill" id="tocFill" style="width:0%"></div></div>
+    </div>
+    <div class="toc-actions">
+      <button class="toc-action-btn" onclick="goTo('s-community')"><span class="tba-icon">👥</span>Communauté</button>
+      <button class="toc-action-btn" onclick="goTo('s-updates')"><span class="tba-icon">🔄</span>Mises à jour</button>
+    </div>
+    <div class="toc-sec-lbl">Modules de la formation</div>
+    <div id="tocList"></div>
+  </div>
+</div>
+
+<!-- ══════════ LESSON ══════════ -->
+<div id="s-lesson" class="screen">
+  <div class="hbar">
+    <button class="back" onclick="goTo('s-toc')">←</button>
+    <div style="flex:1;min-width:0;">
+      <div class="les-mod-lbl" id="lesModLbl"></div>
+      <div class="les-title" id="lesTitle"></div>
+    </div>
+  </div>
+  <div class="les-body" id="lesBody"></div>
+  <div class="les-nav">
+    <button class="nav-prev" id="btnPrev" onclick="prevLesson()">← Retour</button>
+    <button class="nav-next" id="btnNext" onclick="nextLesson()">Suivant →</button>
+  </div>
+</div>
+
+<!-- ══════════ NOTES ══════════ -->
+<div id="s-notes" class="screen">
+  <div class="hbar">
+    <button class="back" onclick="goTo('s-toc')">←</button>
+    <div class="hbar-title">📝 Mes notes</div>
+  </div>
+  <div class="notes-list" id="notesList"></div>
+</div>
+
+<!-- ══════════ CERTIFICAT ══════════ -->
+
+<!-- ══════════ RESSOURCES NOVATRADE ══════════ -->
+<div id="s-docs" class="screen">
+  <div class="hbar">
+    <button class="back" onclick="goTo('s-toc')">←</button>
+    <div class="hbar-title">📂 Ressources NovaTrade</div>
+  </div>
+  <div style="padding:1.1rem 1.1rem 3rem;max-width:580px;margin:0 auto;">
+    <div style="font-size:0.75rem;color:var(--muted2);margin-bottom:1.2rem;line-height:1.65;">Retrouve ici tous les visuels, infographies et documents officiels NovaTrade. Tu peux les envoyer à tes prospects pour appuyer tes explications.</div>
+
+    <!-- Infographies NovaTrade -->
+    <div style="font-size:0.62rem;color:var(--blue2);text-transform:uppercase;letter-spacing:0.12em;font-weight:700;margin-bottom:0.7rem;">📊 Infographies officielles</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-bottom:1.2rem;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.9rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem;">🎯</div>
+        <div style="font-size:0.75rem;font-weight:700;margin-bottom:0.2rem;">Présentation du projet</div>
+        <div style="font-size:0.65rem;color:var(--muted2);">3 piliers : Formation · Réseau · Revenus</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.9rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem;">📺</div>
+        <div style="font-size:0.75rem;font-weight:700;margin-bottom:0.2rem;">Contenu & Divertissement</div>
+        <div style="font-size:0.65rem;color:var(--muted2);">Canal+ · Netflix inclus</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.9rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem;">🌐</div>
+        <div style="font-size:0.75rem;font-weight:700;margin-bottom:0.2rem;">Développement contacts</div>
+        <div style="font-size:0.65rem;color:var(--muted2);">Réseau professionnel</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.9rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem;">💰</div>
+        <div style="font-size:0.75rem;font-weight:700;margin-bottom:0.2rem;">Système d'affiliation</div>
+        <div style="font-size:0.65rem;color:var(--muted2);">3 niveaux de commissions</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.9rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem;">🎮</div>
+        <div style="font-size:0.75rem;font-weight:700;margin-bottom:0.2rem;">Bonus jeux & tâches</div>
+        <div style="font-size:0.65rem;color:var(--muted2);">Points → FCFA</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.9rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem;">🧭</div>
+        <div style="font-size:0.75rem;font-weight:700;margin-bottom:0.2rem;">Comprendre NovaTrade</div>
+        <div style="font-size:0.65rem;color:var(--muted2);">Explication complète</div>
+      </div>
+    </div>
+
+    <div style="font-size:0.62rem;color:var(--blue2);text-transform:uppercase;letter-spacing:0.12em;font-weight:700;margin-bottom:0.7rem;">📋 Données clés à retenir</div>
+    <div style="background:linear-gradient(135deg,rgba(79,126,247,0.08),rgba(139,92,246,0.04));border:1px solid rgba(79,126,247,0.25);border-radius:14px;padding:1.1rem;margin-bottom:1rem;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+        <div style="text-align:center;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;">
+          <div style="font-size:1.3rem;font-weight:900;color:var(--gold);">4 500</div>
+          <div style="font-size:0.6rem;color:var(--muted2);">FCFA — Accès complet</div>
+        </div>
+        <div style="text-align:center;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;">
+          <div style="font-size:1.3rem;font-weight:900;color:var(--green);">2 000</div>
+          <div style="font-size:0.6rem;color:var(--muted2);">FCFA — Commission N1</div>
+        </div>
+        <div style="text-align:center;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;">
+          <div style="font-size:1.3rem;font-weight:900;color:var(--blue2);">700</div>
+          <div style="font-size:0.6rem;color:var(--muted2);">FCFA — Commission N2</div>
+        </div>
+        <div style="text-align:center;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;">
+          <div style="font-size:1.3rem;font-weight:900;color:var(--violet2);">300</div>
+          <div style="font-size:0.6rem;color:var(--muted2);">FCFA — Commission N3</div>
+        </div>
+        <div style="text-align:center;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;">
+          <div style="font-size:1.3rem;font-weight:900;color:var(--white);">10+</div>
+          <div style="font-size:0.6rem;color:var(--muted2);">Formations disponibles</div>
+        </div>
+        <div style="text-align:center;padding:0.5rem;background:rgba(0,0,0,0.2);border-radius:8px;">
+          <div style="font-size:1.3rem;font-weight:900;color:var(--white);">3</div>
+          <div style="font-size:0.6rem;color:var(--muted2);">Niveaux de commissions</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:0.62rem;color:var(--blue2);text-transform:uppercase;letter-spacing:0.12em;font-weight:700;margin-bottom:0.7rem;">🏷 Slogan & identité de marque</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:0.7rem;">
+      <div style="font-size:1.1rem;font-weight:900;text-align:center;background:linear-gradient(135deg,var(--blue2),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.4rem;">APPRENDS · PARTAGE · GAGNE</div>
+      <div style="font-size:0.72rem;color:var(--muted2);text-align:center;line-height:1.6;">"Ce n'est pas la plateforme qui te paie...<br/>c'est ce que tu fais avec la plateforme qui te fait gagner."</div>
+    </div>
+    <div style="background:rgba(31,206,124,0.07);border:1px solid rgba(31,206,124,0.2);border-radius:12px;padding:0.9rem;font-size:0.79rem;color:var(--muted2);line-height:1.7;">
+      💡 <strong style="color:var(--white);">Astuce :</strong> Envoie les infographies officielles NovaTrade à tes prospects <em>après</em> votre échange — jamais en premier. La relation d'abord, les documents ensuite.
+    </div>
+  </div>
+</div>
+
+<div id="s-complete" class="screen">
+  <div class="cert-bar">
+    <button class="back" onclick="goTo('s-toc')">←</button>
+    <div class="cert-bar-title">🏆 Certificat</div>
+  </div>
+  <div class="cert-trophy">🏆</div>
+  <div class="cert-congrats">✦ Formation complétée ✦</div>
+  <div class="cert-title">Félicitations !</div>
+  <div class="cert-sub">Tu as terminé la formation. Tu as tout ce qu'il faut pour lancer ta stratégie TikTok et générer tes premières commissions NovaTrade.</div>
+  <div class="cert-pill" id="certScore">✅ 7 / 7 modules validés</div>
+  <div class="cert-card">
+    <div class="cert-shim"></div>
+    <div class="cert-lbl">✦ Certificat de Complétion Officiel ✦</div>
+    <div class="cert-div"></div>
+    <div class="cert-by">Ce certificat est décerné à</div>
+    <div class="cert-recipient" id="certName">—</div>
+    <div class="cert-div"></div>
+    <div class="cert-course">Formation NovaTrade × TikTok</div>
+    <div class="cert-details" id="certDetails">— modules · Exercices pratiques · Marketing d'affiliation</div>
+    <div class="cert-date" id="certDate"></div>
+    <div class="cert-sig">
+      <div class="cert-sig-orb">N</div>
+      <div>
+        <div class="cert-sig-name">NovaTrade Officiel</div>
+        <div class="cert-sig-role">Apprends · Partage · Gagne</div>
+      </div>
+    </div>
+  </div>
+  <div class="cert-note">La vraie formation commence maintenant. Applique ce que tu as appris. La première vidéo est la plus difficile — fais-la aujourd'hui. 🔥</div>
+  <div style="display:flex;gap:.7rem;margin-top:.3rem;">
+  <button class="cert-restart" onclick="printCert()" style="background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border-color:transparent;">🖨️ Imprimer / Sauvegarder</button>
+  <button class="cert-restart" onclick="restart()">↺ Recommencer</button>
+</div>
+</div>
+
+
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="s-quiz" class="screen">
+  <div class="quiz-header">
+    <button class="back" id="quizBackBtn" onclick="goTo('s-lesson')">←</button>
+    <div class="quiz-header-icon">🧪</div>
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:.58rem;color:var(--blue2);text-transform:uppercase;letter-spacing:.1em;">Quiz de validation</div>
+      <div style="font-weight:800;font-size:.88rem;" id="quizModLabel">—</div>
+    </div>
+  </div>
+  <div class="quiz-body">
+    <div class="quiz-intro">
+      <div class="quiz-intro-badge">✦ Validation obligatoire</div>
+      <div class="quiz-intro-title">Teste ta compréhension</div>
+      <div class="quiz-intro-sub" id="quizIntroSub">Réponds correctement à au moins 2/3 des questions pour valider ce module et débloquer la suite.</div>
+    </div>
+    <div id="quizQuestions"></div>
+    <div class="quiz-submit-area">
+      <button class="quiz-submit-btn" id="quizSubmitBtn" onclick="submitQuiz()" disabled>Valider mes réponses →</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="quiz-result-icon" id="quizResIcon">🎉</div>
+      <div class="quiz-result-title" id="quizResTitle">—</div>
+      <div class="quiz-result-score" id="quizResScore">—</div>
+      <button class="quiz-result-btn" id="quizResBtn" onclick="">—</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ COMMUNITY ══════════ -->
+<div id="s-community" class="screen">
+  <div class="hbar">
+    <button class="back" onclick="goTo('s-toc')">←</button>
+    <div class="hbar-title">👥 Communauté NovaTrade</div>
+  </div>
+  <div class="comm-body">
+    <div class="comm-hero">
+      <div class="comm-hero-emoji">🌍</div>
+      <div class="comm-hero-title">Rejoins la communauté !</div>
+      <div class="comm-hero-sub">Des centaines d'affiliés NovaTrade actifs prêts à t'aider, partager et grandir ensemble.</div>
+    </div>
+    <div class="comm-stats">
+      <div class="comm-stat">
+        <div class="comm-stat-num">500+</div>
+        <div class="comm-stat-lbl">Membres actifs</div>
+      </div>
+      <div class="comm-stat">
+        <div class="comm-stat-num">24h</div>
+        <div class="comm-stat-lbl">Réponse rapide</div>
+      </div>
+      <div class="comm-stat">
+        <div class="comm-stat-num">🔥</div>
+        <div class="comm-stat-lbl">Réseau vivant</div>
+      </div>
+    </div>
+    <div style="font-size:.6rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:.7rem;">Rejoindre via</div>
+    <a class="comm-platform whatsapp" href="https://chat.whatsapp.com/Gbn6bxmTZ6EI4uJFn0mfTQ" target="_blank">
+      <div class="comm-plat-icon">💬</div>
+      <div class="comm-plat-info">
+        <div class="comm-plat-name">WhatsApp — Groupe officiel</div>
+        <div class="comm-plat-desc">Entraide quotidienne, partage de résultats, questions & réponses</div>
+        <span class="comm-plat-badge">● Actif maintenant</span>
+      </div>
+      <div class="comm-plat-arr">→</div>
+    </a>
+    <a class="comm-platform whatsapp" href="https://wa.me/22893843637" target="_blank">
+      <div class="comm-plat-icon">📞</div>
+      <div class="comm-plat-info">
+        <div class="comm-plat-name">WhatsApp — Contact direct</div>
+        <div class="comm-plat-desc">Pose tes questions directement au formateur · Suivi personnalisé</div>
+        <span class="comm-plat-badge">● +228 93 84 36 37</span>
+      </div>
+      <div class="comm-plat-arr">→</div>
+    </a>
+    <div class="comm-rules">
+      <div class="comm-rules-title">📋 Règles de la communauté</div>
+      <div class="comm-rule-item"><span class="comm-rule-dot">✓</span>Partage tes résultats — même les petits progrès motivent</div>
+      <div class="comm-rule-item"><span class="comm-rule-dot">✓</span>Pose tes questions sans honte — tous les membres étaient débutants</div>
+      <div class="comm-rule-item"><span class="comm-rule-dot">✓</span>Aide les autres quand tu peux — ça renforce ta propre maîtrise</div>
+      <div class="comm-rule-item"><span class="comm-rule-dot">✗</span>Pas de spam ni de liens non approuvés dans le groupe</div>
+      <div class="comm-rule-item"><span class="comm-rule-dot">✗</span>Pas de dénigrement ni de découragement des autres membres</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ UPDATES ══════════ -->
+<div id="s-updates" class="screen">
+  <div class="hbar">
+    <button class="back" onclick="goTo('s-toc')">←</button>
+    <div class="hbar-title">🔄 Mises à jour</div>
+  </div>
+  <div class="upd-body">
+    <div class="upd-current">
+      <div class="upd-version-row">
+        <div class="upd-ver-badge">v2.1</div>
+        <div class="upd-status">● Version actuelle</div>
+        <div class="upd-date">Juin 2025</div>
+      </div>
+      <div class="upd-current-title">Formation NovaTrade × TikTok</div>
+      <div class="upd-current-sub">Formation complète, régulièrement enrichie selon les retours des apprenants et l'évolution de l'algorithme TikTok. Chaque mise à jour est gratuite pour les membres.</div>
+    </div>
+    <div class="upd-section-lbl">Nouveautés de la v2.1</div>
+    <div class="upd-change-item">
+      <div class="upd-change-icon">🧪</div>
+      <div class="upd-change-info">
+        <div class="upd-change-title">Quiz de validation par module</div>
+        <div class="upd-change-desc">Teste ta compréhension à la fin de chaque module avec des QCM interactifs. Tu dois valider pour passer au suivant.</div>
+        <span class="upd-change-tag new">Nouveau</span>
+      </div>
+    </div>
+    <div class="upd-change-item">
+      <div class="upd-change-icon">👥</div>
+      <div class="upd-change-info">
+        <div class="upd-change-title">Espace Communauté intégré</div>
+        <div class="upd-change-desc">Accès direct au groupe WhatsApp et canal Telegram depuis la formation.</div>
+        <span class="upd-change-tag new">Nouveau</span>
+      </div>
+    </div>
+    <div class="upd-change-item">
+      <div class="upd-change-icon">📦</div>
+      <div class="upd-change-info">
+        <div class="upd-change-title">Module E-commerce enrichi</div>
+        <div class="upd-change-desc">Tableau des produits gagnants Q1 2026 mis à jour, guide Shopify revu et structure de test Meta améliorée.</div>
+        <span class="upd-change-tag improve">Amélioré</span>
+      </div>
+    </div>
+    <div class="upd-change-item">
+      <div class="upd-change-icon">🎨</div>
+      <div class="upd-change-info">
+        <div class="upd-change-title">Interface revisitée</div>
+        <div class="upd-change-desc">Design plus lisible, animations plus fluides, meilleures performances sur Android.</div>
+        <span class="upd-change-tag improve">Amélioré</span>
+      </div>
+    </div>
+    <div class="upd-section-lbl">Changelog — v2.0 (Avril 2025)</div>
+    <div class="upd-change-item">
+      <div class="upd-change-icon">🚀</div>
+      <div class="upd-change-info">
+        <div class="upd-change-title">Refonte complète de la formation</div>
+        <div class="upd-change-desc">11 modules, exercices pratiques interactifs, certificat de complétion, sauvegarde automatique.</div>
+        <span class="upd-change-tag improve">Refonte</span>
+      </div>
+    </div>
+    <div class="upd-change-item">
+      <div class="upd-change-icon">🛒</div>
+      <div class="upd-change-info">
+        <div class="upd-change-title">Nouveau module E-commerce / Dropshipping</div>
+        <div class="upd-change-desc">Stratégie de réinvestissement des commissions Novatrade vers le dropshipping Shopify.</div>
+        <span class="upd-change-tag new">Ajouté</span>
+      </div>
+    </div>
+    <div class="upd-coming">
+      <div class="upd-coming-title">🔮 Prochaines mises à jour</div>
+      <div class="upd-coming-item"><div class="upd-coming-dot"></div>Module bonus : Créer tes Reels Instagram depuis tes TikToks</div>
+      <div class="upd-coming-item"><div class="upd-coming-dot"></div>Tableau de suivi de performances interactif (DM → Inscriptions)</div>
+      <div class="upd-coming-item"><div class="upd-coming-dot"></div>Scripts WhatsApp audio optimisés (Version vocale)</div>
+      <div class="upd-coming-item"><div class="upd-coming-dot"></div>Module : Novatrade + Canva — créer tes visuels de promo</div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+var MODULES = [
+  {
+    id:0, icon:"🎯", name:"Comprendre TikTok & l'affiliation",
+    desc:"Les bases essentielles avant de filmer quoi que ce soit.",
+    lessons:[
+      {
+        title:"TikTok, c'est quoi vraiment ?",
+        content:`
+<span class="l-tag l-tag-intro">Introduction</span>
+<div class="l-h1">TikTok, c'est quoi <span style="color:var(--gold)">vraiment</span> ?</div>
+<div class="l-p">Avant de parler stratégie, il faut que tu comprennes <span class="l-bold">pourquoi TikTok est différent</span> de tous les autres réseaux sociaux. Et pourquoi c'est la meilleure plateforme pour toi en ce moment.</div>
+<div class="l-highlight">
+  <div class="l-highlight-title">💡 La grande différence</div>
+  <div class="l-highlight-text">Sur Facebook ou Instagram, tes posts ne sont vus que par tes abonnés. Sur TikTok, <span style="color:var(--gold);font-weight:700;">même avec 0 abonné</span>, ta vidéo peut être vue par des milliers de personnes si elle engage. L'algorithme cherche le bon contenu, pas les gros comptes.</div>
+</div>
+<div class="l-h2">Comment fonctionne l'algorithme</div>
+<div class="l-p">TikTok montre ta vidéo à un petit groupe test — environ 200 personnes. Si ces gens regardent jusqu'à la fin, commentent ou partagent, TikTok la montre à 2 000 personnes. Puis 20 000. Puis 200 000.</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text"><span class="l-bold">Les 3 premières secondes</span> déterminent 80% de ta portée</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Un commentaire vaut 10 fois plus qu'un like</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Une vidéo revisionnée = signal très positif pour l'algo</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Répondre aux commentaires dans la 1ère heure booste la portée</div></div>
+</div>
+<div class="l-h2">Pourquoi c'est parfait pour Novatrade</div>
+<div class="l-p">La <span class="l-bold">monétisation directe TikTok</span> (être payé pour ses vues) n'est pas disponible au Togo et dans la plupart des pays d'Afrique de l'Ouest. Mais ça, c'est une fausse barrière.</div>
+<div class="l-quote"><div class="l-quote-text">"Tu n'as pas besoin que TikTok te paie. Tu utilises TikTok pour attirer des prospects, et c'est Novatrade qui te paie."</div></div>
+<div class="l-p">C'est exactement cette logique que tu vas maîtriser dans cette formation.</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 1.1</span></div>
+  <div class="exo-desc">Avant d'aller plus loin, réponds à cette question. C'est la base de toute ta stratégie.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Écris en 2-3 phrases : pourquoi TikTok est mieux qu'attendre la monétisation ? (En tes propres mots)</div></div>
+  <textarea class="exo-input" id="exo-0-0" placeholder="Écris ta réponse ici..."></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('0-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-0-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 1.1</span></div>
+  <textarea class="notes-input" id="note-0-0" placeholder="Note ici ce qui t'a marqué, ce que tu veux retenir..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('0-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-0-0">✅ Sauvegardé</span>
+</div>`
+      },
+      {
+        title:"C'est quoi l'affiliation ?",
+        content:`
+<span class="l-tag l-tag-key">Concept clé</span>
+<div class="l-h1">L'affiliation, <span style="color:var(--gold)">expliquée simplement.</span></div>
+<div class="l-p">Le marketing d'affiliation c'est simple : <span class="l-bold">tu recommandes un produit ou un programme, et tu touches une commission quand quelqu'un s'inscrit grâce à toi.</span></div>
+<div class="l-card">
+  <div class="l-card-title">📦 Un exemple concret</div>
+  <div class="l-p" style="margin-bottom:0.4rem;">Imagine un ami qui ouvre un restaurant. Il te dit : "Si tu m'amènes des clients, je te donne 10% sur chaque repas qu'ils paient."</div>
+  <div class="l-p" style="margin-bottom:0;">Tu n'as pas cuisiné. Tu n'as pas géré la salle. Tu as juste recommandé. Et tu es payé. C'est l'affiliation.</div>
+</div>
+<div class="l-h2">Comment ça marche avec Novatrade</div>
+<div class="l-p">Novatrade va encore plus loin avec un système sur <span class="l-gold">3 niveaux</span> :</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot" style="color:var(--gold);border-color:var(--gold-border);">1</div><div class="l-item-text"><span class="l-bold">Niveau 1 :</span> Tu recrutes quelqu'un → commission directe sur son inscription</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:#1FCE7C;border-color:rgba(31,206,124,0.3);background:rgba(31,206,124,0.1);">2</div><div class="l-item-text"><span class="l-bold">Niveau 2 :</span> Les personnes que tu recrutes recrutent à leur tour → tu gagnes aussi</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:#3A8EF6;border-color:rgba(58,142,246,0.3);background:rgba(58,142,246,0.1);">3</div><div class="l-item-text"><span class="l-bold">Niveau 3 :</span> Le réseau du niveau 2 génère encore → sans effort supplémentaire de ta part</div></div>
+</div>
+<div class="l-highlight">
+  <div class="l-highlight-title">🔑 Ce que ça veut dire concrètement</div>
+  <div class="l-highlight-text">Si tu recrutes 5 personnes sérieuses, et que chacune recrute 5 personnes, tu as 25 personnes en niveau 2 qui génèrent des commissions pour toi. Et tu n'as pas eu à les contacter directement.</div>
+</div>
+<div class="l-warn">
+  <div class="l-warn-title">⚠️ Sois honnête avec toi-même</div>
+  <div class="l-warn-text">Le système fonctionne seulement si les personnes que tu recrutes travaillent aussi. Ton rôle n'est pas juste de recruter — c'est d'accompagner et de former les gens que tu fais entrer.</div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 1.2</span></div>
+  <div class="exo-desc">Comprendre le système pour pouvoir l'expliquer à d'autres.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Explique Novatrade à quelqu'un qui n'y connaît rien, en 3 phrases maximum. Comme si tu parlais à un ami.</div></div>
+  <textarea class="exo-input" id="exo-0-1" placeholder="Écris ton explication ici..."></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('0-1')">Valider ✓</button>
+  <div class="exo-ok" id="ok-0-1">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 1.2</span></div>
+  <textarea class="notes-input" id="note-0-1" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('0-1')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-0-1">✅ Sauvegardé</span>
+</div>`
+      }
+    ]
+  },
+  {
+    id:1, icon:"📱", name:"Créer ta présence TikTok",
+    desc:"Configure ton compte comme un pro dès le premier jour.",
+    lessons:[
+      {
+        title:"Compte PRO et setup de base",
+        content:`
+<span class="l-tag l-tag-key">Setup</span>
+<div class="l-h1">Ton compte TikTok <span style="color:var(--gold)">configuré comme un pro.</span></div>
+<div class="l-p">Avant de poster une seule vidéo, tu dois configurer ton compte correctement. Un compte mal configuré, c'est des vues perdues même si ton contenu est bon.</div>
+<div class="l-h2">Étape 1 — Passe en compte Creator</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Va dans Paramètres → Gérer le compte</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Clique sur "Passer en compte Creator"</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Tu accèdes aux analytics (statistiques) de chaque vidéo</div></div>
+</div>
+<div class="l-h2">Étape 2 — Ton nom d'utilisateur</div>
+<div class="l-p">Choisis un nom <span class="l-bold">simple, mémorable et lié à ta niche</span>. Exemples : <span class="l-gold">@revenu.togo</span>, <span class="l-gold">@digital.afrique</span>, <span class="l-gold">@novatrade.off</span></div>
+<div class="l-warn">
+  <div class="l-warn-title">⚠️ Évite ces erreurs de débutant</div>
+  <div class="l-warn-text">Pas de chiffres aléatoires. Pas de underscores multiples. Pas de nom trop long. Les gens doivent pouvoir te retrouver facilement en tapant ton nom.</div>
+</div>
+<div class="l-h2">Étape 3 — Ta photo de profil</div>
+<div class="l-p">Photo de toi obligatoire. Pas un logo, pas un dessin. <span class="l-bold">Un vrai visage humain</span> génère 40% plus de confiance et de follows qu'un avatar.</div>
+<div class="l-h2">Étape 4 — La bio (ton premier pitch)</div>
+<div class="l-p">Tu as 80 caractères. Chaque mot doit servir. Voici les 3 bios testées :</div>
+<div class="l-example">🌙 Version Mystère :<br/>💼 Je montre comment gagner depuis ton 📱<br/>🎓 Formations digitales offertes<br/>📈 Novatrade — commissions sur 3 niveaux<br/>👇 Rejoins-nous → +228 93 84 36 37</div>
+<div class="l-example">🔥 Version Autorité :<br/>🚀 J'aide les gens à créer leur revenu digital<br/>✅ Commissions | Formation | Communauté<br/>💡 Novatrade — démarrer à 4 500 FCFA<br/>📲 DM ou → +228 93 84 36 37</div>
+<div class="l-example">👋 Version Humaine :<br/>Togolais 🇹🇬 | Entrepreneur digital<br/>Je partage ce qui marche vraiment 💡<br/>📈 Novatrade — gagne depuis ton téléphone<br/>👇 Écris-moi → +228 93 84 36 37</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 2.1 — Action immédiate</span></div>
+  <div class="exo-desc">C'est un exercice d'action. Pas de théorie.</div>
+  <div class="exo-task"><div class="exo-task-num">Tâche 1</div><div class="exo-task-text">Écris le nom d'utilisateur TikTok que tu vas choisir et pourquoi.</div></div>
+  <textarea class="exo-input" id="exo-1-0a" placeholder="Mon @username sera..."></textarea>
+  <div class="exo-task" style="margin-top:0.7rem;"><div class="exo-task-num">Tâche 2</div><div class="exo-task-text">Quelle bio tu choisis et pourquoi ? (Mystère, Autorité ou Humaine)</div></div>
+  <textarea class="exo-input" id="exo-1-0b" placeholder="Je choisis la version... parce que..."></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('1-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-1-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 2.1</span></div>
+  <textarea class="notes-input" id="note-1-0" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('1-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-1-0">✅ Sauvegardé</span>
+</div>`
+      }
+    ]
+  },
+  {
+    id:2, icon:"🎯", name:"Les 5 piliers de contenu",
+    desc:"Quoi poster pour attirer les bons prospects à chaque fois.",
+    lessons:[
+      {
+        title:"Les 5 types de vidéos qui fonctionnent",
+        content:`
+<span class="l-tag l-tag-key">Stratégie contenu</span>
+<div class="l-h1">5 piliers. <span style="color:var(--gold)">Zéro panne d'idées.</span></div>
+<div class="l-p">La plus grande erreur des débutants : poster au hasard. Sans stratégie de contenu, tu travailles fort pour rien. Ces 5 piliers te donnent un cadre clair et une direction à chaque vidéo.</div>
+<div class="l-card" style="border-color:rgba(255,215,0,0.3);border-left:3px solid var(--gold);">
+  <div class="l-card-title" style="color:var(--gold);">🎓 Pilier 1 — Éducation</div>
+  <div class="l-p" style="margin-bottom:0.5rem;">Explique des concepts simples liés à l'argent en ligne et à l'affiliation. Tu deviens la référence dans ta niche.</div>
+  <div class="l-example">"C'est quoi Novatrade en 60 secondes" · "Comment ça marche une commission sur 3 niveaux ?" · "Affiliation = arnaque ou opportunité ?"</div>
+</div>
+<div class="l-card" style="border-color:rgba(0,229,255,0.25);border-left:3px solid #00E5FF;">
+  <div class="l-card-title" style="color:#00E5FF;">📖 Pilier 2 — Storytelling</div>
+  <div class="l-p" style="margin-bottom:0.5rem;">Raconte ton parcours honnêtement. Les gens ne font pas confiance aux chiffres — ils font confiance aux histoires vraies.</div>
+  <div class="l-example">"Pourquoi j'ai rejoint Novatrade" · "Ce que j'ai appris en 30 jours" · "Mon premier revenu depuis mon téléphone"</div>
+</div>
+<div class="l-card" style="border-color:rgba(255,76,96,0.25);border-left:3px solid #FF4C60;">
+  <div class="l-card-title" style="color:#FF4C60;">💥 Pilier 3 — Démystification</div>
+  <div class="l-p" style="margin-bottom:0.5rem;">Réponds aux objections et doutes. C'est le pilier qui convertit le plus les sceptiques — et il y en a beaucoup.</div>
+  <div class="l-example">"Non c'est pas une arnaque, voilà pourquoi" · "4 500 FCFA c'est trop ? Réfléchis bien" · "Oui ça marche sans réseau au départ"</div>
+</div>
+<div class="l-card" style="border-color:rgba(168,85,247,0.25);border-left:3px solid #A855F7;">
+  <div class="l-card-title" style="color:#A855F7;">🎯 Pilier 4 — Motivation</div>
+  <div class="l-p" style="margin-bottom:0.5rem;">Contenu court, émotionnel, viral. Ces vidéos attirent les gens qui sont prêts à agir mais qui ont besoin d'une étincelle.</div>
+  <div class="l-example">"Si tu attends le bon moment tu vas rater" · "Arrête d'avoir peur et agis" · "Dans 1 an tu seras content d'avoir commencé aujourd'hui"</div>
+</div>
+<div class="l-card" style="border-color:rgba(34,197,94,0.25);border-left:3px solid #22C55E;">
+  <div class="l-card-title" style="color:#22C55E;">🎬 Pilier 5 — Coulisses</div>
+  <div class="l-p" style="margin-bottom:0.5rem;">Montre ton quotidien. TikTok adore l'authenticité. Ces vidéos créent une connexion humaine et fidélisent ton audience.</div>
+  <div class="l-example">"Mon setup pour travailler depuis chez moi" · "Une journée dans ma vie" · "Comment je gère école + business"</div>
+</div>
+<div class="l-highlight">
+  <div class="l-highlight-title">🗓 Règle des 5 piliers</div>
+  <div class="l-highlight-text">Ne reste jamais plus de 2 jours sur le même pilier. Si tu postes Éducation lundi, fais Storytelling mardi. La variété garde ton audience engagée et attire des profils différents.</div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 3.1 — Tes 5 premières idées</span></div>
+  <div class="exo-desc">Une idée concrète par pilier. Écris des idées qui te correspondent, en lien avec ton histoire.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Écris 1 idée de vidéo pour chacun des 5 piliers. Sois précis — pas juste "une vidéo sur Novatrade".</div></div>
+  <textarea class="exo-input" id="exo-2-0" placeholder="Éducation : ...&#10;Storytelling : ...&#10;Démystification : ...&#10;Motivation : ...&#10;Coulisses : ..." style="min-height:130px;"></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('2-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-2-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 3.1</span></div>
+  <textarea class="notes-input" id="note-2-0" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('2-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-2-0">✅ Sauvegardé</span>
+</div>`
+      }
+    ]
+  },
+  {
+    id:3, icon:"🎬", name:"Les formats vidéo qui convertissent",
+    desc:"La structure exacte de chaque type de vidéo.",
+    lessons:[
+      {
+        title:"5 formats prouvés pour l'affiliation",
+        content:`
+<span class="l-tag l-tag-key">Formats</span>
+<div class="l-h1">La structure exacte <span style="color:var(--gold)">de chaque vidéo.</span></div>
+<div class="l-p">Avoir une bonne idée ne suffit pas. La façon dont tu structures ta vidéo détermine si les gens la regardent jusqu'à la fin — et si TikTok la booste ou non.</div>
+<div class="l-h2">Format 1 — Hook + Révélation (15-30s) · 95% d'efficacité</div>
+<div class="l-card">
+  <div class="l-p" style="margin-bottom:0.5rem;"><span class="l-bold">Structure :</span> Accroche choc (3 sec) → Suspens → Révélation → CTA</div>
+  <div class="l-example">Hook : "Arrête de chercher comment être payé par TikTok au Togo — ça n'existe pas."<br/>Suspens : "Mais j'ai trouvé quelque chose qui fonctionne vraiment..."<br/>Révélation : Explique Novatrade en 15 secondes<br/>CTA : "DM moi pour les détails"</div>
+  <div class="l-item" style="margin-top:0.6rem;"><div class="l-item-dot">✓</div><div class="l-item-text">Commence toujours par un chiffre ou une question provocatrice</div></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Coupe rapide entre les plans (dynamisme)</div></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Texte à l'écran qui répète ce que tu dis</div></div>
+</div>
+<div class="l-h2">Format 2 — Réponse à commentaire · 91% d'efficacité</div>
+<div class="l-card">
+  <div class="l-p" style="margin-bottom:0.5rem;"><span class="l-bold">Pourquoi ça marche :</span> TikTok booste ces vidéos et elles apparaissent sous la vidéo originale. Double visibilité automatique.</div>
+  <div class="l-example">Épingle un commentaire sceptique → réponds en vidéo avec des faits → termine par "et toi tu en penses quoi ?"</div>
+  <div class="l-highlight" style="margin-top:0.8rem;">
+    <div class="l-highlight-title">💡 Astuce pro</div>
+    <div class="l-highlight-text">Si personne ne commente encore, demande à un ami de poser une question sceptique sur ta vidéo. Tu réponds en vidéo. C'est la même chose.</div>
+  </div>
+</div>
+<div class="l-h2">Format 3 — POV (20-45s) · 88% d'efficacité</div>
+<div class="l-card">
+  <div class="l-example">"POV : Tu rejoins Novatrade aujourd'hui et tu reçois ta première commission en 3 semaines"</div>
+  <div class="l-p" style="margin-top:0.6rem;margin-bottom:0;">Mets une musique tendance. Texte à l'écran qui raconte une histoire en 5-6 scènes. Ultra partageable.</div>
+</div>
+<div class="l-h2">Format 4 — Liste (30-60s) · 82% d'efficacité</div>
+<div class="l-card">
+  <div class="l-example">"3 raisons pour lesquelles tu n'as pas encore commencé à gagner en ligne" · "5 erreurs que j'ai faites avant de rejoindre Novatrade"</div>
+  <div class="l-p" style="margin-top:0.6rem;margin-bottom:0;">Max 5 points. Chiffre en grand à l'écran pour chaque point. Facile à consommer, facile à sauvegarder.</div>
+</div>
+<div class="l-h2">Format 5 — Live hebdomadaire · 79% d'efficacité</div>
+<div class="l-card">
+  <div class="l-p" style="margin-bottom:0.5rem;">30-45 min par semaine. Explique Novatrade en direct, réponds aux questions. <span class="l-bold">C'est ce qui crée le plus de confiance.</span></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Même jour, même heure chaque semaine</div></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Annonce le Live 24h avant en vidéo courte</div></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Prépare 3-4 points à couvrir à l'avance</div></div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 4.1 — Script ta première vidéo</span></div>
+  <div class="exo-desc">Utilise le Format 1 (Hook + Révélation). C'est le plus simple et le plus efficace pour débuter.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Écris le script de ta toute première vidéo TikTok en suivant la structure : Hook (3 sec) → Suspens → Révélation (Novatrade) → CTA</div></div>
+  <textarea class="exo-input" id="exo-3-0" placeholder="Hook : ...&#10;Suspens : ...&#10;Révélation : ...&#10;CTA : ..." style="min-height:140px;"></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('3-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-3-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 4.1</span></div>
+  <textarea class="notes-input" id="note-3-0" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('3-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-3-0">✅ Sauvegardé</span>
+</div>`
+      }
+    ]
+  },
+  {
+    id:4, icon:"📅", name:"Ton calendrier éditorial",
+    desc:"Ne plus jamais manquer d'idées. Poster avec régularité.",
+    lessons:[
+      {
+        title:"Le calendrier des 7 jours",
+        content:`
+<span class="l-tag l-tag-key">Organisation</span>
+<div class="l-h1">Le calendrier qui <span style="color:var(--gold)">élimine le manque d'idées.</span></div>
+<div class="l-p">La régularité bat toujours la perfection sur TikTok. 1 vidéo imparfaite par jour vaut mieux que 1 vidéo parfaite par semaine. Ce calendrier te donne un cadre simple à suivre.</div>
+<div class="l-card" style="padding:0;overflow:hidden;">
+  <table style="width:100%;border-collapse:collapse;">
+    <tr style="background:rgba(232,185,79,0.08);">
+      <th style="padding:0.7rem;font-size:0.72rem;color:var(--gold);text-align:left;border-bottom:1px solid var(--border);">Jour</th>
+      <th style="padding:0.7rem;font-size:0.72rem;color:var(--gold);text-align:left;border-bottom:1px solid var(--border);">Type</th>
+      <th style="padding:0.7rem;font-size:0.72rem;color:var(--gold);text-align:left;border-bottom:1px solid var(--border);">Exemple</th>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.6rem 0.7rem;font-size:0.78rem;font-weight:700;">Lundi</td><td style="padding:0.6rem 0.7rem;"><span style="color:#FFD700;font-size:0.72rem;font-weight:700;">Éducation</span></td><td style="padding:0.6rem 0.7rem;font-size:0.75rem;color:var(--muted2);">C'est quoi l'affiliation ?</td></tr>
+    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);"><td style="padding:0.6rem 0.7rem;font-size:0.78rem;font-weight:700;">Mardi</td><td style="padding:0.6rem 0.7rem;"><span style="color:#00E5FF;font-size:0.72rem;font-weight:700;">Storytelling</span></td><td style="padding:0.6rem 0.7rem;font-size:0.75rem;color:var(--muted2);">Mon histoire avec Novatrade</td></tr>
+    <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.6rem 0.7rem;font-size:0.78rem;font-weight:700;">Mercredi</td><td style="padding:0.6rem 0.7rem;"><span style="color:#FF4C60;font-size:0.72rem;font-weight:700;">Démystif.</span></td><td style="padding:0.6rem 0.7rem;font-size:0.75rem;color:var(--muted2);">C'est une arnaque ? Ma réponse</td></tr>
+    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);"><td style="padding:0.6rem 0.7rem;font-size:0.78rem;font-weight:700;">Jeudi</td><td style="padding:0.6rem 0.7rem;"><span style="color:#A855F7;font-size:0.72rem;font-weight:700;">Tips/Liste</span></td><td style="padding:0.6rem 0.7rem;font-size:0.75rem;color:var(--muted2);">3 erreurs à éviter en ligne</td></tr>
+    <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.6rem 0.7rem;font-size:0.78rem;font-weight:700;">Vendredi</td><td style="padding:0.6rem 0.7rem;"><span style="color:#22C55E;font-size:0.72rem;font-weight:700;">Motivation</span></td><td style="padding:0.6rem 0.7rem;font-size:0.75rem;color:var(--muted2);">Tu mérites mieux que ça</td></tr>
+    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);"><td style="padding:0.6rem 0.7rem;font-size:0.78rem;font-weight:700;">Samedi</td><td style="padding:0.6rem 0.7rem;"><span style="color:#F97316;font-size:0.72rem;font-weight:700;">Coulisses</span></td><td style="padding:0.6rem 0.7rem;font-size:0.75rem;color:var(--muted2);">Ma journée depuis chez moi</td></tr>
+    <tr><td style="padding:0.6rem 0.7rem;font-size:0.78rem;font-weight:700;">Dimanche</td><td style="padding:0.6rem 0.7rem;"><span style="color:#EC4899;font-size:0.72rem;font-weight:700;">Live/Réponse</span></td><td style="padding:0.6rem 0.7rem;font-size:0.75rem;color:var(--muted2);">Q&A Novatrade en direct</td></tr>
+  </table>
+</div>
+<div class="l-h2">Les meilleurs moments pour poster</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">⏰</div><div class="l-item-text"><span class="l-bold">7h–9h</span> — Matin, les gens scrollent avant le boulot ou l'école</div></div>
+  <div class="l-item"><div class="l-item-dot">⏰</div><div class="l-item-text"><span class="l-bold">12h–14h</span> — Pause déjeuner, engagement maximal</div></div>
+  <div class="l-item"><div class="l-item-dot">⏰</div><div class="l-item-text"><span class="l-bold">19h–21h</span> — Soirée, temps libre, les gens sont détendus</div></div>
+</div>
+<div class="l-highlight">
+  <div class="l-highlight-title">🔑 Le secret de la régularité</div>
+  <div class="l-highlight-text">Ne pense pas à "faire une bonne vidéo". Pense à "poster quelque chose aujourd'hui". La qualité vient avec la pratique. La portée vient avec la régularité. Commence maintenant, améliore demain.</div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 5.1 — Ton calendrier personnel</span></div>
+  <div class="exo-desc">Adapte le calendrier à ta réalité. Tes idées, ton style, ton horaire.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Remplis ton calendrier de la semaine prochaine avec des idées concrètes. 7 jours, 7 idées précises.</div></div>
+  <textarea class="exo-input" id="exo-4-0" placeholder="Lundi : ...&#10;Mardi : ...&#10;Mercredi : ...&#10;Jeudi : ...&#10;Vendredi : ...&#10;Samedi : ...&#10;Dimanche : ..." style="min-height:160px;"></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('4-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-4-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 5.1</span></div>
+  <textarea class="notes-input" id="note-4-0" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('4-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-4-0">✅ Sauvegardé</span>
+</div>`
+      }
+    ]
+  },
+  {
+    id:5, icon:"🚀", name:"Stratégie de croissance",
+    desc:"De 0 abonné à une audience qualifiée en 90 jours.",
+    lessons:[
+      {
+        title:"Les 3 phases pour construire ton audience",
+        content:`
+<span class="l-tag l-tag-key">Croissance</span>
+<div class="l-h1">0 à audience qualifiée <span style="color:var(--gold)">en 90 jours.</span></div>
+<div class="l-p">Tu n'as pas besoin de 100 000 abonnés pour gagner de l'argent avec Novatrade. Tu as besoin d'une <span class="l-bold">audience qualifiée</span> — des gens qui te font confiance et qui ont envie de changer leur situation financière.</div>
+<div class="l-card" style="border-top:3px solid var(--green);border-color:rgba(31,206,124,0.25);">
+  <div style="font-size:0.65rem;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3rem;">Phase 1 · J1 à J30</div>
+  <div style="font-weight:800;font-size:0.93rem;margin-bottom:0.8rem;">Construction de la base</div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--green);border-color:rgba(31,206,124,0.4);background:rgba(31,206,124,0.1);">1</div><div class="l-item-text">Poste 1 vidéo/jour minimum — régularité avant perfection</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--green);border-color:rgba(31,206,124,0.4);background:rgba(31,206,124,0.1);">2</div><div class="l-item-text">Utilise 3-5 hashtags ciblés (#novatrade #revenusenligne #togolais)</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--green);border-color:rgba(31,206,124,0.4);background:rgba(31,206,124,0.1);">3</div><div class="l-item-text">Réponds à CHAQUE commentaire dans l'heure</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--green);border-color:rgba(31,206,124,0.4);background:rgba(31,206,124,0.1);">4</div><div class="l-item-text">Suis 10 comptes de ta niche par jour et interagis</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--green);border-color:rgba(31,206,124,0.4);background:rgba(31,206,124,0.1);">5</div><div class="l-item-text">Envoie 10 DM par jour avec tes variantes de messages</div></div>
+</div>
+<div class="l-card" style="border-top:3px solid var(--gold);border-color:rgba(232,185,79,0.25);">
+  <div style="font-size:0.65rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3rem;">Phase 2 · J30 à J60</div>
+  <div style="font-weight:800;font-size:0.93rem;margin-bottom:0.8rem;">Amplification</div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-dim);">1</div><div class="l-item-text">Identifie tes 3 meilleures vidéos et crée des variantes</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-dim);">2</div><div class="l-item-text">Lance ton premier Live (30 min, même jour, même heure)</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-dim);">3</div><div class="l-item-text">Commence les réponses vidéo aux commentaires sceptiques</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--gold);border-color:var(--gold-border);background:var(--gold-dim);">4</div><div class="l-item-text">Reposte sur Instagram Reels pour doubler ta portée</div></div>
+</div>
+<div class="l-card" style="border-top:3px solid var(--blue);border-color:rgba(58,142,246,0.25);">
+  <div style="font-size:0.65rem;color:var(--blue);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3rem;">Phase 3 · J60+</div>
+  <div style="font-weight:800;font-size:0.93rem;margin-bottom:0.8rem;">Conversion maximale</div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--blue);border-color:rgba(58,142,246,0.4);background:rgba(58,142,246,0.1);">1</div><div class="l-item-text">Publie les témoignages de tes premiers membres</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--blue);border-color:rgba(58,142,246,0.4);background:rgba(58,142,246,0.1);">2</div><div class="l-item-text">Crée une série de vidéos avec suite (les gens reviennent)</div></div>
+  <div class="l-item"><div class="l-item-dot" style="color:var(--blue);border-color:rgba(58,142,246,0.4);background:rgba(58,142,246,0.1);">3</div><div class="l-item-text">Mesure chaque semaine : DM reçus → conversations → inscriptions</div></div>
+</div>
+<div class="l-warn">
+  <div class="l-warn-title">⚠️ La règle absolue</div>
+  <div class="l-warn-text">80% des gens abandonnent entre le jour 7 et le jour 21. Pas parce que ça marche pas. Parce qu'ils n'ont pas encore de résultats et ils lâchent. Si tu tiens 30 jours avec discipline, tu as passé le cap que la majorité ne passe jamais.</div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 6.1 — Ton engagement J1-J30</span></div>
+  <div class="exo-desc">Cet exercice c'est un contrat avec toi-même. Prends-le au sérieux.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Écris tes 3 engagements concrets pour les 30 premiers jours. Précis, mesurables. Exemple : "Je poste 1 vidéo par jour avant 20h".</div></div>
+  <textarea class="exo-input" id="exo-5-0" placeholder="Engagement 1 : ...&#10;Engagement 2 : ...&#10;Engagement 3 : ..."></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('5-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-5-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 6.1</span></div>
+  <textarea class="notes-input" id="note-5-0" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('5-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-5-0">✅ Sauvegardé</span>
+</div>`
+      }
+    ]
+  },
+  {
+    id:6, icon:"💰", name:"Convertir en revenus Novatrade",
+    desc:"Le tunnel complet : de la vue à la commission.",
+    lessons:[
+      {
+        title:"Le tunnel Vue → Commission",
+        content:`
+<span class="l-tag l-tag-key">Conversion</span>
+<div class="l-h1">Transformer tes vues <span style="color:var(--gold)">en commissions réelles.</span></div>
+<div class="l-p">Avoir des vues c'est bien. Convertir ces vues en inscriptions Novatrade, c'est tout. Voici le tunnel exact à maîtriser.</div>
+<div class="l-card" style="background:linear-gradient(135deg,rgba(232,185,79,0.07),rgba(232,185,79,0.02));border-color:rgba(232,185,79,0.25);">
+  <div class="l-card-title">🔄 Le tunnel en 5 étapes</div>
+  <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.7rem;"><div style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#07070F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.73rem;flex-shrink:0;">1</div><div><div style="font-weight:700;font-size:0.84rem;">Vidéo vue</div><div style="font-size:0.77rem;color:var(--muted2);">Hook fort → rétention élevée → portée maximale</div></div></div>
+  <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.7rem;"><div style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#07070F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.73rem;flex-shrink:0;">2</div><div><div style="font-weight:700;font-size:0.84rem;">Profil visité</div><div style="font-size:0.77rem;color:var(--muted2);">Bio claire avec CTA et numéro bien visible</div></div></div>
+  <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.7rem;"><div style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#07070F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.73rem;flex-shrink:0;">3</div><div><div style="font-weight:700;font-size:0.84rem;">DM ou appel</div><div style="font-size:0.77rem;color:var(--muted2);">Message personnalisé selon son profil</div></div></div>
+  <div style="display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.7rem;"><div style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#07070F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.73rem;flex-shrink:0;">4</div><div><div style="font-weight:700;font-size:0.84rem;">Explication Novatrade</div><div style="font-size:0.77rem;color:var(--muted2);">Simple, sans pression, en répondant aux vraies questions</div></div></div>
+  <div style="display:flex;gap:0.8rem;align-items:flex-start;"><div style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#07070F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.73rem;flex-shrink:0;">5</div><div><div style="font-weight:700;font-size:0.84rem;">Inscription 4 500 FCFA</div><div style="font-size:0.77rem;color:var(--muted2);">Facilite le paiement Mobile Money</div></div></div>
+</div>
+<div class="l-h2">Les 3 CTAs qui fonctionnent le mieux</div>
+<div class="l-example">"Commente NOVATRADE et je t'envoie les infos en DM"</div>
+<div class="l-example">"Écris-moi sur WhatsApp au +228 93 84 36 37"</div>
+<div class="l-example">"Le lien est dans ma bio — c'est gratuit de regarder"</div>
+<div class="l-h2">Les métriques à suivre chaque semaine</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Nombre de DM reçus grâce aux vidéos</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Taux de réponse (DM → conversation)</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Taux de conversion (conversation → inscription)</div></div>
+  <div class="l-item"><div class="l-item-dot">→</div><div class="l-item-text">Quelle vidéo a généré le plus de prospects</div></div>
+</div>
+<div class="l-h2">Les 4 règles mentales du top affilié</div>
+<div class="l-quote"><div class="l-quote-text">"1 vidéo nulle ne tue pas ton compte. 0 vidéo oui."</div></div>
+<div class="l-quote"><div class="l-quote-text">"Le meilleur contenu répond à une douleur réelle."</div></div>
+<div class="l-quote"><div class="l-quote-text">"Tu vends pas un programme, tu vends une transformation."</div></div>
+<div class="l-quote"><div class="l-quote-text">"La confiance se bâtit en 30 vidéos, pas en une."</div></div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice Final — Ton plan des 7 prochains jours</span></div>
+  <div class="exo-desc">La formation est terminée. La vraie question : qu'est-ce que tu vas faire demain matin ?</div>
+  <div class="exo-task"><div class="exo-task-num">Exercice de clôture</div><div class="exo-task-text">Écris ton plan d'action pour les 7 prochains jours. Jour par jour. Avec les vidéos que tu vas poster, les DM que tu vas envoyer, et ton objectif de la semaine.</div></div>
+  <textarea class="exo-input" id="exo-6-0" placeholder="J1 : ...&#10;J2 : ...&#10;J3 : ...&#10;J4 : ...&#10;J5 : ...&#10;J6 : ...&#10;J7 : ...&#10;&#10;Mon objectif de la semaine : ..." style="min-height:180px;"></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('6-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-6-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 7.1</span></div>
+  <textarea class="notes-input" id="note-6-0" placeholder="Note ici tes dernières réflexions..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('6-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-6-0">✅ Sauvegardé</span>
+</div>`
+      }
+    ]
+  }
+  ,{
+    id:7, icon:"💬", name:"Maîtriser les commentaires & DMs",
+    desc:"Transformer chaque interaction en conversion réelle.",
+    lessons:[{
+      title:"Utiliser les commentaires comme levier de vente",
+      content:`<div class="page-num">Module 8 · Leçon 1 / 2</div>
+<span class="l-tag l-tag-key">Conversion</span>
+<div class="l-h1">Les commentaires : <span style="color:var(--blue2)">ton moteur de croissance.</span></div>
+<div class="l-p">90% des affiliés ignorent les commentaires ou répondent juste "merci 🙏". C'est une erreur monumentale. Chaque commentaire est une <span class="l-bold">opportunité de vente publique</span> visible par tous.</div>
+<div class="l-h2">Les 4 types de commentaires et comment répondre</div>
+<div class="l-card" style="border-left:3px solid var(--green);">
+  <div class="l-card-title" style="color:var(--green);">✅ Type 1 — Le curieux positif</div>
+  <div class="l-example">Commentaire : "C'est quoi exactement Novatrade ?"<br/><br/>❌ Mauvaise réponse : "DM moi"<br/><br/>✅ Bonne réponse : "Novatrade c'est une plateforme digitale complète : formations en marketing, réseau de contacts, accès Canal+/Netflix ET un système d'affiliation sur 3 niveaux. Tu peux démarrer depuis ton téléphone. Envoie-moi un message privé et je t'explique tout en détail 👇"</div>
+  <div class="l-p" style="margin-top:0.6rem;margin-bottom:0;"><span class="l-bold">Pourquoi ?</span> Ta réponse publique est lue par TOUS les autres spectateurs. Tu fais de la pub gratuite.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--red);">
+  <div class="l-card-title" style="color:var(--red);">🔥 Type 2 — Le sceptique/agressif</div>
+  <div class="l-example">Commentaire : "C'est une arnaque, méfiez-vous !" ou "Encore un système pyramidal..."<br/><br/>❌ Mauvaise réponse : Supprimer / ignorer / contre-attaquer<br/><br/>✅ Bonne réponse : "Je comprends ta méfiance — elle est saine. Novatrade n'est pas une pyramide : tu es payé pour partager une vraie plateforme avec de vraies formations (TikTok, e-commerce, trading...) et un vrai accès à des contenus. Tu veux qu'on en parle en privé pour que je te montre concrètement ?"</div>
+  <div class="l-p" style="margin-top:0.6rem;margin-bottom:0;"><span class="l-bold">Pourquoi ?</span> Répondre calmement à un sceptique te donne plus de crédibilité que de le supprimer.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--gold);">
+  <div class="l-card-title" style="color:var(--gold);">💰 Type 3 — L'intéressé chaud</div>
+  <div class="l-example">Commentaire : "Comment on s'inscrit ?" / "C'est combien ?"<br/><br/>✅ Réponse : "L'accès complet à la plateforme c'est 4 500 FCFA une fois. Tu accèdes à tout : formations, réseau, divertissement et affiliation. Je t'envoie le lien en DM directement 📲"</div>
+  <div class="l-p" style="margin-top:0.6rem;margin-bottom:0;"><span class="l-bold">Action :</span> Réponds publiquement PUIS envoie immédiatement un DM dans la foulée.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--violet2);">
+  <div class="l-card-title" style="color:var(--violet2);">🎯 Type 4 — Le passif (like sans commenter)</div>
+  <div class="l-example">Action : Va sur son profil. S'il a une bio ou des vidéos → envoie un DM personnalisé.<br/>Exemple : "Hey [prénom], j'ai vu que tu avais liké ma vidéo. Tu cherches à développer quelque chose en ligne ? Je peux t'expliquer comment ça marche si tu veux 🙌"</div>
+</div>
+<div class="l-highlight">
+  <div class="l-highlight-title">🔑 La règle des 60 minutes</div>
+  <div class="l-highlight-text">Réponds à TOUS tes commentaires dans l'heure qui suit la publication. TikTok booste les vidéos qui génèrent des interactions rapides. Chaque réponse = signal positif pour l'algorithme.</div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 8.1</span></div>
+  <div class="exo-desc">Prépare tes réponses à l'avance pour ne jamais être pris au dépourvu.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Écris ta réponse personnalisée pour chacun des 4 types de commentaires en utilisant ton propre style.</div></div>
+  <textarea class="exo-input" id="exo-7-0" placeholder="Curieux positif : ...&#10;Sceptique : ...&#10;Intéressé chaud : ...&#10;Passif (DM) : ..." style="min-height:160px;"></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('7-0')">Valider ✓</button>
+  <div class="exo-ok" id="ok-7-0">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 8.1</span></div>
+  <textarea class="notes-input" id="note-7-0" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('7-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-7-0">✅ Sauvegardé</span>
+</div>`
+    },{
+      title:"Messages types DM — de la prise de contact à l'inscription",
+      content:`<div class="page-num">Module 8 · Leçon 2 / 2</div>
+<span class="l-tag l-tag-key">Scripts DM</span>
+<div class="l-h1">Les messages qui <span style="color:var(--blue2)">convertissent vraiment.</span></div>
+<div class="l-p">Un bon DM ne s'improvise pas. Il suit une structure précise : <span class="l-bold">Connexion → Valeur → Proposition → Fermeture.</span> Voici les scripts testés et validés.</div>
+<div class="l-h2">Message 1 — Premier contact (froid)</div>
+<div class="l-card" style="background:rgba(79,126,247,0.06);border-color:rgba(79,126,247,0.2);">
+  <div class="l-card-title" style="color:var(--blue2);">📩 Contexte : Tu contactes quelqu'un qui ne te connaît pas</div>
+  <div class="l-example" style="line-height:1.9;">"Bonjour [Prénom] 👋<br/><br/>Je t'écris parce que j'ai vu ton profil et j'ai l'impression qu'on partage les mêmes ambitions.<br/><br/>Je travaille sur quelque chose d'assez intéressant en ce moment : une plateforme digitale qui combine formations en ligne, réseau de contacts ET un système pour générer des revenus — tout depuis le téléphone.<br/><br/>Est-ce que c'est quelque chose qui pourrait t'intéresser ou tu es déjà fixé sur ce que tu fais ?"</div>
+  <div class="l-p" style="margin-top:0.6rem;margin-bottom:0;color:var(--green);font-weight:700;">✅ Ce message pose une question ouverte → la personne est forcée de répondre</div>
+</div>
+<div class="l-h2">Message 2 — Après intérêt confirmé</div>
+<div class="l-card" style="background:rgba(139,92,246,0.06);border-color:rgba(139,92,246,0.2);">
+  <div class="l-card-title" style="color:var(--violet2);">📩 Contexte : La personne a répondu "oui" ou "dis-moi plus"</div>
+  <div class="l-example" style="line-height:1.9;">"Super ! Alors voilà l'essentiel 👇<br/><br/>Novatrade c'est une plateforme de marketing digital et de formation qui te permet :<br/>✅ De te former sur TikTok, e-commerce, trading, marketing digital<br/>✅ D'accéder à des contenus (Canal+ & Netflix inclus dans la plateforme)<br/>✅ De construire un réseau de contacts solide<br/>✅ De générer des revenus grâce à l'affiliation sur 3 niveaux<br/><br/>🎯 Comment tu gagnes :<br/>— Niveau 1 (invitation directe) : 2 000 FCFA par personne<br/>— Niveau 2 : 700 FCFA<br/>— Niveau 3 : 300 FCFA<br/><br/>L'accès complet c'est 4 500 FCFA. Une seule fois. Tu récupères la mise dès ta 3ème invitation.<br/><br/>Est-ce que tu veux que je te montre comment ça fonctionne en détail ?"</div>
+</div>
+<div class="l-h2">Message 3 — Gestion de l'objection "c'est cher"</div>
+<div class="l-card" style="background:rgba(232,185,79,0.06);border-color:rgba(232,185,79,0.2);">
+  <div class="l-card-title" style="color:var(--gold);">📩 Contexte : La personne hésite sur le prix</div>
+  <div class="l-example" style="line-height:1.9;">"Je comprends totalement. 4 500 FCFA c'est un investissement, pas une dépense.<br/><br/>Réfléchis : si tu invites 3 personnes (chose tout à fait réaliste en 2 semaines), tu gagnes 6 000 FCFA. Tu as déjà récupéré ta mise ET tu es en bénéfice.<br/><br/>Et ça, c'est sans compter ce que tu apprends dans les formations (qui valent plusieurs fois ce prix seules) et l'accès aux contenus.<br/><br/>La vraie question c'est pas 'est-ce que 4 500 FCFA c'est trop ?' — c'est 'est-ce que je suis prêt à travailler pour récupérer cet argent et plus ?'<br/><br/>Qu'est-ce qui te retient exactement ?"</div>
+</div>
+<div class="l-h2">Message 4 — Message de suivi (relance)</div>
+<div class="l-card" style="background:rgba(31,206,124,0.06);border-color:rgba(31,206,124,0.2);">
+  <div class="l-card-title" style="color:var(--green);">📩 Contexte : La personne n'a pas répondu depuis 2-3 jours</div>
+  <div class="l-example" style="line-height:1.9;">"Hey [Prénom] 👋 Je reviens vers toi rapidement.<br/><br/>Je voulais juste savoir si tu avais eu le temps de réfléchir à ce qu'on s'était dit. Pas de pression du tout — je comprends que tu as plein de choses en tête.<br/><br/>Si tu as des questions ou des doutes, je suis là pour y répondre honnêtement. Et si c'est pas le bon moment pour toi, c'est pas grave non plus 🤝<br/><br/>Tu en es où ?"</div>
+  <div class="l-p" style="margin-top:0.6rem;margin-bottom:0;color:var(--green);font-weight:700;">✅ Ce message montre que tu respectes sa décision → ça enlève la pression et souvent déboque la conversation</div>
+</div>
+<div class="l-warn">
+  <div class="l-warn-title">⚠️ Les 5 erreurs qui tuent tes DMs</div>
+  <div class="l-warn-text">❌ Envoyer le lien d'inscription dès le premier message<br/>❌ Écrire en majuscules / harceler<br/>❌ Copier-coller le même message à tout le monde (ça se voit)<br/>❌ Demander directement "tu rejoins ?" sans construire la relation<br/>❌ Disparaître après l'inscription — le suivi est ce qui fait la différence</div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 8.2 — Ton script personnalisé</span></div>
+  <div class="exo-desc">Réécris le Message 1 et le Message 3 avec ta propre voix, ton propre style.</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Ton message de premier contact personnalisé + ta réponse à "c'est cher"</div></div>
+  <textarea class="exo-input" id="exo-7-1" placeholder="Mon message de premier contact : ...&#10;&#10;Ma réponse à 'c'est cher' : ..." style="min-height:180px;"></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('7-1')">Valider ✓</button>
+  <div class="exo-ok" id="ok-7-1">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 8.2</span></div>
+  <textarea class="notes-input" id="note-7-1" placeholder="Note ici ce qui t'a marqué..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('7-1')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-7-1">✅ Sauvegardé</span>
+</div>`
+    }]
+  },
+  {
+    id:8, icon:"📋", name:"Novatrade — Guide complet officiel",
+    desc:"Tout ce qu'il faut savoir pour présenter et expliquer la plateforme.",
+    lessons:[{
+      title:"Présentation ultra-détaillée de NovaTrade",
+      content:`<div class="page-num">Module 9 · Leçon 1 / 1</div>
+<span class="l-tag l-tag-intro">Référence officielle</span>
+<div class="l-h1">NovaTrade : <span style="color:var(--blue2)">tout comprendre pour tout expliquer.</span></div>
+<div class="l-p">Pour convaincre quelqu'un de rejoindre Novatrade, tu dois le connaître mieux que lui. Voici le guide de référence complet.</div>
+<div class="l-h2">🧭 C'est quoi Novatrade ?</div>
+<div class="l-card" style="background:linear-gradient(135deg,rgba(79,126,247,0.08),rgba(139,92,246,0.05));border-color:rgba(79,126,247,0.3);">
+  <div class="l-p" style="margin-bottom:0;">Novatrade est une <span class="l-bold">plateforme de marketing digital et de formation</span> qui permet à toute personne — même sans expérience — de se former en ligne, développer une activité entrepreneuriale et générer des revenus réels, uniquement depuis son téléphone. Elle repose sur 3 piliers : <span style="color:var(--blue2);font-weight:700;">Formation · Réseau · Revenus.</span></div>
+</div>
+<div class="l-h2">🎓 Pilier 1 — Les Formations</div>
+<div class="l-p">Plus de <span class="l-bold">10 formations digitales</span> accessibles directement depuis l'app :</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">1</div><div class="l-item-text"><span class="l-bold">TikTok</span> — Création de compte, visibilité, algorithme, contenu viral</div></div>
+  <div class="l-item"><div class="l-item-dot">2</div><div class="l-item-text"><span class="l-bold">E-commerce & Dropshipping</span> — Créer et lancer une boutique en ligne</div></div>
+  <div class="l-item"><div class="l-item-dot">3</div><div class="l-item-text"><span class="l-bold">Trading</span> — Bases et stratégies de trading</div></div>
+  <div class="l-item"><div class="l-item-dot">4</div><div class="l-item-text"><span class="l-bold">Marketing Digital</span> — Stratégies de contenu, publicités, conversion</div></div>
+  <div class="l-item"><div class="l-item-dot">5</div><div class="l-item-text"><span class="l-bold">Vente en ligne</span> — Techniques de closing et persuasion</div></div>
+  <div class="l-item"><div class="l-item-dot">6</div><div class="l-item-text"><span class="l-bold">WhatsApp Business</span> — Automatisation et prospection</div></div>
+  <div class="l-item"><div class="l-item-dot">7</div><div class="l-item-text"><span class="l-bold">Création de contenu</span> — Vidéo, montage, storytelling</div></div>
+  <div class="l-item"><div class="l-item-dot">8</div><div class="l-item-text"><span class="l-bold">Développement personnel</span> — Mindset entrepreneurial et gestion du temps</div></div>
+</div>
+<div class="l-h2">📺 Pilier 2 — Contenu & Divertissement</div>
+<div class="l-p">La plateforme offre un accès à du contenu premium incluant <span class="l-bold">Canal+ et Netflix</span> (sport en direct, films récents, séries exclusives, documentaires). L'objectif : que l'utilisateur <span class="l-bold">se forme ET se divertisse</span> au même endroit.</div>
+<div class="l-h2">🌐 Pilier 3 — Réseau de Contacts</div>
+<div class="l-p">Les membres peuvent accéder à d'autres membres, construire un réseau professionnel solide et utiliser ces contacts pour développer leur activité. <span class="l-gold">Un réseau solide aujourd'hui = une opportunité infinie demain.</span></div>
+<div class="l-h2">💰 Pilier 4 — Système d'Affiliation (La source de revenus principale)</div>
+<div class="l-card" style="border-color:var(--gb);">
+  <div class="l-list" style="margin:0;">
+    <div class="l-item"><div class="l-item-dot" style="color:var(--green);background:rgba(31,206,124,0.1);border-color:rgba(31,206,124,0.3);">N1</div><div class="l-item-text"><span class="l-bold">Niveau 1 (invitation directe) :</span> <span class="l-gold">2 000 FCFA</span> par inscription</div></div>
+    <div class="l-item"><div class="l-item-dot" style="color:var(--blue2);background:var(--bd);border-color:var(--bb);">N2</div><div class="l-item-text"><span class="l-bold">Niveau 2 (réseau indirect) :</span> <span class="l-gold">700 FCFA</span> par inscription</div></div>
+    <div class="l-item"><div class="l-item-dot" style="color:var(--violet2);background:var(--vd);border-color:var(--vb);">N3</div><div class="l-item-text"><span class="l-bold">Niveau 3 (réseau profond) :</span> <span class="l-gold">300 FCFA</span> par inscription</div></div>
+  </div>
+</div>
+<div class="l-h2">🎮 Bonus — Jeux et Tâches</div>
+<div class="l-p">La plateforme propose des bonus sous forme de jeux (100-500 FCFA/jour) et tâches (1 000 points = 1 000 FCFA). <span class="l-bold">Important :</span> ces bonus sont accessoires — la vraie source de revenus reste l'affiliation.</div>
+<div class="l-h2">💡 Comment expliquer NovaTrade en 30 secondes</div>
+<div class="l-quote"><div class="l-quote-text">"Novatrade c'est une plateforme digitale à 4 500 FCFA qui te donne accès à plus de 10 formations (TikTok, e-commerce, trading...), à Canal+ et Netflix, et à un système d'affiliation sur 3 niveaux. Quand tu invites quelqu'un, tu gagnes 2 000 FCFA. Son filleul invite quelqu'un, tu gagnes encore 700 FCFA. Et ainsi de suite sur 3 niveaux. C'est pas la plateforme qui te paie — c'est ce que tu fais avec elle qui te fait gagner."</div></div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Module 9</span></div>
+  <textarea class="notes-input" id="note-8-0" placeholder="Note ici les points que tu veux retenir..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('8-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-8-0">✅ Sauvegardé</span>
+</div>`
+    }]
+  },
+  {
+    id:9, icon:"🛒", name:"Du revenu Novatrade au E-commerce",
+    desc:"Comment utiliser tes commissions pour lancer un business dropshipping.",
+    lessons:[{
+      title:"Réinvestir intelligemment : de l'affiliation au e-commerce",
+      content:`<div class="page-num">Module 10 · Leçon 1 / 2</div>
+<span class="l-tag l-tag-key">Business Avancé</span>
+<div class="l-h1">Tes commissions Novatrade <span style="color:var(--blue2)">sont ton capital de départ.</span></div>
+<div class="l-p">La plupart des gens qui gagnent de l'argent en affiliation s'arrêtent là. Les plus intelligents utilisent ces revenus pour construire un <span class="l-bold">deuxième flux d'income plus durable</span> : le e-commerce en dropshipping.</div>
+<div class="l-highlight">
+  <div class="l-highlight-title">💡 La stratégie des 3 phases</div>
+  <div class="l-highlight-text"><strong>Phase 1 (Mois 1-2) :</strong> Tu génères 20 000–50 000 FCFA via Novatrade. Tu ne dépenses pas — tu économises.<br/><strong>Phase 2 (Mois 3) :</strong> Tu utilises cet argent pour créer ta boutique Shopify et financer tes premières pubs.<br/><strong>Phase 3 (Mois 4+) :</strong> Ton e-commerce génère ses propres revenus pendant que tu continues l'affiliation.</div>
+</div>
+<div class="l-h2">🚀 Étape 1 : Trouver ton produit gagnant</div>
+<div class="l-p">Un produit gagnant doit réunir au moins 1 de ces 3 critères :</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">⚡</div><div class="l-item-text"><span class="l-bold">Effet Waow</span> — Impressionne visuellement, capte immédiatement l'attention en vidéo</div></div>
+  <div class="l-item"><div class="l-item-dot">🎯</div><div class="l-item-text"><span class="l-bold">Résolution de problème</span> — Répond à une douleur ou frustration réelle et concrète</div></div>
+  <div class="l-item"><div class="l-item-dot">✨</div><div class="l-item-text"><span class="l-bold">Effet Nouveauté</span> — Apporte quelque chose d'innovant peu connu sur le marché</div></div>
+</div>
+<div class="l-h2">📋 Règles indispensables du bon produit</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Facile à démontrer en vidéo courte (30-60 sec)</div></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Marge minimum 3x le coût produit (coût 10€ → vente 30€ minimum)</div></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Déjà prouvé sur un autre marché (USA/UK de préférence)</div></div>
+  <div class="l-item"><div class="l-item-dot">✓</div><div class="l-item-text">Prix produit maximum 30€ en coût</div></div>
+</div>
+<div class="l-h2">🔍 Où trouver tes produits gagnants</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">1</div><div class="l-item-text"><span class="l-bold">Minea</span> — Espionne les publicités gagnantes sur Facebook, TikTok, Pinterest</div></div>
+  <div class="l-item"><div class="l-item-dot">2</div><div class="l-item-text"><span class="l-bold">TikTok #tiktokmakemebuyit</span> — Produits qui deviennent viraux</div></div>
+  <div class="l-item"><div class="l-item-dot">3</div><div class="l-item-text"><span class="l-bold">Amazon Best Sellers</span> — Tendances actuelles par catégorie</div></div>
+  <div class="l-item"><div class="l-item-dot">4</div><div class="l-item-text"><span class="l-bold">Facebook Ads Library</span> — Publicités qui tournent depuis longtemps = rentables</div></div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 10.1</span></div>
+  <textarea class="notes-input" id="note-9-0" placeholder="Note ici tes idées de produits..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('9-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-9-0">✅ Sauvegardé</span>
+</div>`
+    },{
+      title:"Guide complet : lancer ta boutique Shopify avec tes revenus Novatrade",
+      content:`<div class="page-num">Module 10 · Leçon 2 / 2</div>
+<span class="l-tag l-tag-key">Dropshipping Guide</span>
+<div class="l-h1">Ta boutique en ligne <span style="color:var(--blue2)">de A à Z.</span></div>
+<div class="l-h2">💰 Budget réaliste depuis Novatrade</div>
+<div class="l-card" style="border-color:var(--gb);">
+  <div class="l-p" style="margin-bottom:0.4rem;">Avec <span class="l-gold">10 invitations Novatrade</span> = 20 000 FCFA (~30€). C'est suffisant pour démarrer.</div>
+  <div class="l-list" style="margin:0.5rem 0 0;">
+    <div class="l-item"><div class="l-item-dot">€</div><div class="l-item-text">Shopify Basic : 1€/mois le premier mois</div></div>
+    <div class="l-item"><div class="l-item-dot">€</div><div class="l-item-text">Domaine .com ou .fr : 10-15€/an</div></div>
+    <div class="l-item"><div class="l-item-dot">€</div><div class="l-item-text">Budget pub test : 40€ minimum (20€/ensemble)</div></div>
+  </div>
+</div>
+<div class="l-h2">⚙️ Configuration Shopify en 5 étapes</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">1</div><div class="l-item-text">Crée ton compte Shopify (essai 3 jours gratuit puis 1€/mois)</div></div>
+  <div class="l-item"><div class="l-item-dot">2</div><div class="l-item-text">Installe <span class="l-bold">AutoDS</span> pour automatiser tes commandes AliExpress</div></div>
+  <div class="l-item"><div class="l-item-dot">3</div><div class="l-item-text">Installe <span class="l-bold">Parcel Panel</span> pour le suivi automatique des commandes</div></div>
+  <div class="l-item"><div class="l-item-dot">4</div><div class="l-item-text">Configure tes paiements (Shopify Payments ou Mollie)</div></div>
+  <div class="l-item"><div class="l-item-dot">5</div><div class="l-item-text">Crée ta page produit avec titre accrocheur, 5-8 photos/vidéos, FAQ, avis</div></div>
+</div>
+<div class="l-h2">📊 Les produits gagnants Q1 2026 (sélection)</div>
+<div class="l-card" style="padding:0;overflow:hidden;">
+  <table style="width:100%;border-collapse:collapse;font-size:0.75rem;">
+    <tr style="background:rgba(79,126,247,0.1);">
+      <th style="padding:0.6rem 0.7rem;text-align:left;color:var(--blue2);border-bottom:1px solid var(--border);">Produit</th>
+      <th style="padding:0.6rem 0.7rem;text-align:left;color:var(--blue2);border-bottom:1px solid var(--border);">Coût</th>
+      <th style="padding:0.6rem 0.7rem;text-align:left;color:var(--blue2);border-bottom:1px solid var(--border);">Prix vente</th>
+      <th style="padding:0.6rem 0.7rem;text-align:left;color:var(--blue2);border-bottom:1px solid var(--border);">Marge</th>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem 0.7rem;">Masseur genoux (chaleur+vibration)</td><td style="padding:0.5rem 0.7rem;color:var(--muted2);">18-25$</td><td style="padding:0.5rem 0.7rem;color:var(--green);font-weight:700;">49$</td><td style="padding:0.5rem 0.7rem;color:var(--green);">~2x</td></tr>
+    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);"><td style="padding:0.5rem 0.7rem;">Oreiller cervical ergonomique</td><td style="padding:0.5rem 0.7rem;color:var(--muted2);">15-22$</td><td style="padding:0.5rem 0.7rem;color:var(--green);font-weight:700;">49$</td><td style="padding:0.5rem 0.7rem;color:var(--green);">~2.5x</td></tr>
+    <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem 0.7rem;">Clé d'extension déportée</td><td style="padding:0.5rem 0.7rem;color:var(--muted2);">5-6$</td><td style="padding:0.5rem 0.7rem;color:var(--green);font-weight:700;">49$</td><td style="padding:0.5rem 0.7rem;color:var(--green);">~8x</td></tr>
+    <tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);"><td style="padding:0.5rem 0.7rem;">Tapis de marche pliable</td><td style="padding:0.5rem 0.7rem;color:var(--muted2);">45-65$</td><td style="padding:0.5rem 0.7rem;color:var(--green);font-weight:700;">109$</td><td style="padding:0.5rem 0.7rem;color:var(--green);">~2x</td></tr>
+    <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem 0.7rem;">Coussin gel ergonomique</td><td style="padding:0.5rem 0.7rem;color:var(--muted2);">2-6$</td><td style="padding:0.5rem 0.7rem;color:var(--green);font-weight:700;">39$</td><td style="padding:0.5rem 0.7rem;color:var(--green);">~7x</td></tr>
+    <tr><td style="padding:0.5rem 0.7rem;">Bague connectée (Smart Ring)</td><td style="padding:0.5rem 0.7rem;color:var(--muted2);">15-20$</td><td style="padding:0.5rem 0.7rem;color:var(--green);font-weight:700;">39-49$</td><td style="padding:0.5rem 0.7rem;color:var(--green);">~2.5x</td></tr>
+  </table>
+</div>
+<div class="l-h2">📢 Publicités Meta — Structure de test</div>
+<div class="l-list">
+  <div class="l-item"><div class="l-item-dot">1</div><div class="l-item-text">1 campagne ABO · Budget total : 40€/jour</div></div>
+  <div class="l-item"><div class="l-item-dot">2</div><div class="l-item-text">2 ensembles publicitaires "Broad ADV+" · 20€/ensemble</div></div>
+  <div class="l-item"><div class="l-item-dot">3</div><div class="l-item-text">2 créatives par ensemble (même vidéo, 2 hooks différents)</div></div>
+  <div class="l-item"><div class="l-item-dot">4</div><div class="l-item-text">Laisse tourner 3-7 jours SANS toucher</div></div>
+  <div class="l-item"><div class="l-item-dot">5</div><div class="l-item-text">ROAS minimum pour continuer : 2.5x (marge brute 40%)</div></div>
+</div>
+<div class="l-warn">
+  <div class="l-warn-title">🔑 Règle d'or du scaling</div>
+  <div class="l-warn-text">N'augmente jamais le budget de plus de 25% en une fois. Attends toujours 24h entre chaque modification. Toujours tester de nouvelles créatives en parallèle.</div>
+</div>
+<div class="exo-wrap">
+  <div class="exo-header"><span class="exo-icon">✏️</span><span class="exo-title">Exercice 10.2 — Ton plan de réinvestissement</span></div>
+  <div class="exo-desc">Quand tu auras généré tes premiers revenus Novatrade, où vas-tu les réinvestir ?</div>
+  <div class="exo-task"><div class="exo-task-num">À faire</div><div class="exo-task-text">Écris ton plan : quel produit tu veux tester en dropshipping, combien tu réserves pour les pubs, et pourquoi ce produit.</div></div>
+  <textarea class="exo-input" id="exo-9-1" placeholder="Produit visé : ...&#10;Capital prévu : ...FCFA&#10;Pourquoi ce produit : ...&#10;Délai estimé avant de lancer : ..." style="min-height:150px;"></textarea>
+  <br/><button class="exo-btn" onclick="saveExo('9-1')">Valider ✓</button>
+  <div class="exo-ok" id="ok-9-1">✅ Exercice enregistré !</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Leçon 10.2</span></div>
+  <textarea class="notes-input" id="note-9-1" placeholder="Note ici ta stratégie..."></textarea>
+  <br/><button class="notes-save" onclick="saveNote('9-1')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-9-1">✅ Sauvegardé</span>
+</div>`
+    }]
+  },
+  {
+    id:10, icon:"🧠", name:"Résoudre les vrais problèmes des affiliés",
+    desc:"Les 7 blocages réels identifiés + solutions concrètes.",
+    lessons:[{
+      title:"Les 7 problèmes qui font échouer 90% des affiliés",
+      content:`<div class="page-num">Module 11 · Leçon 1 / 1</div>
+<span class="l-tag l-tag-exo">Problèmes réels</span>
+<div class="l-h1">Ce qui bloque <span style="color:var(--red)">la plupart des gens.</span></div>
+<div class="l-p">Ces problèmes ont été identifiés en observant des milliers d'affiliés sur les réseaux sociaux. Si tu les connais à l'avance, tu peux les éviter — ou les traverser beaucoup plus vite.</div>
+
+<div class="l-card" style="border-left:3px solid var(--red);margin-bottom:0.7rem;">
+  <div class="l-card-title" style="color:var(--red);">❌ Problème 1 — "Je n'ai pas de réseau au départ"</div>
+  <div class="l-p" style="margin-bottom:0.4rem;"><span class="l-bold">La réalité :</span> 80% des gens qui rejoignent Novatrade n'ont aucun réseau actif au début. C'est normal.</div>
+  <div class="l-p" style="margin-bottom:0;"><span class="l-bold">La solution :</span> TikTok te permet d'atteindre des inconnus dès ta première vidéo. Ton réseau se construit GRÂCE au contenu, pas avant. Commence à poster avant d'avoir un seul abonné.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--red);margin-bottom:0.7rem;">
+  <div class="l-card-title" style="color:var(--red);">❌ Problème 2 — "Les gens pensent que c'est une arnaque"</div>
+  <div class="l-p" style="margin-bottom:0.4rem;"><span class="l-bold">La réalité :</span> La méfiance est normale face à tout ce qui parle d'argent en ligne. 99% des gens qui pensent ça n'ont jamais vraiment regardé la plateforme.</div>
+  <div class="l-p" style="margin-bottom:0;"><span class="l-bold">La solution :</span> Ne défends pas — explique. Montre les formations concrètes. Montre Canal+ et Netflix. Montre les commissions réelles. La preuve vaut mieux que le discours. Propose-leur un accès de démonstration si possible.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--red);margin-bottom:0.7rem;">
+  <div class="l-card-title" style="color:var(--red);">❌ Problème 3 — "Je poste mais j'ai zéro vue"</div>
+  <div class="l-p" style="margin-bottom:0.4rem;"><span class="l-bold">La réalité :</span> Les 10-15 premières vidéos sont presque toujours dans le vide. C'est l'algorithme qui "apprend" ton compte.</div>
+  <div class="l-p" style="margin-bottom:0;"><span class="l-bold">La solution :</span> Continue pendant 21 jours sans regarder les stats. Varie les formats et les horaires. Engage-toi activement dans les commentaires d'autres créateurs de ta niche pour que TikTok te positionne correctement.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--red);margin-bottom:0.7rem;">
+  <div class="l-card-title" style="color:var(--red);">❌ Problème 4 — "Je ne sais pas quoi dire en vidéo"</div>
+  <div class="l-p" style="margin-bottom:0.4rem;"><span class="l-bold">La réalité :</span> Personne ne sait quoi dire au départ. La paralysie de la perfection tue plus d'entrepreneurs que l'échec.</div>
+  <div class="l-p" style="margin-bottom:0;"><span class="l-bold">La solution :</span> Utilise les 5 piliers du Module 3 et les 5 formats du Module 4. Imite d'abord les créateurs qui réussissent dans ta niche, puis développe ta voix unique.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--red);margin-bottom:0.7rem;">
+  <div class="l-card-title" style="color:var(--red);">❌ Problème 5 — "Mes filleuls ne travaillent pas"</div>
+  <div class="l-p" style="margin-bottom:0.4rem;"><span class="l-bold">La réalité :</span> Si tu recrutes sans former, tu construis sur du sable. Un filleul non formé = revenu de courte durée.</div>
+  <div class="l-p" style="margin-bottom:0;"><span class="l-bold">La solution :</span> Envoie cette formation à chaque filleul. Organise un appel de 20 minutes avec chaque nouveau membre pour lui expliquer les bases. Un filleul actif = revenus passifs sur les niveaux 2 et 3.</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--red);margin-bottom:0.7rem;">
+  <div class="l-card-title" style="color:var(--red);">❌ Problème 6 — "Je manque de régularité"</div>
+  <div class="l-p" style="margin-bottom:0.4rem;"><span class="l-bold">La réalité :</span> C'est le problème numéro 1. 80% des gens abandonnent entre le jour 7 et le jour 21.</div>
+  <div class="l-p" style="margin-bottom:0;"><span class="l-bold">La solution :</span> Bloque 30 minutes chaque matin pour créer une vidéo. Peu importe la qualité au début. Un compte qui poste tous les jours surpasse toujours un compte qui poste parfois une vidéo "parfaite".</div>
+</div>
+<div class="l-card" style="border-left:3px solid var(--red);margin-bottom:0.7rem;">
+  <div class="l-card-title" style="color:var(--red);">❌ Problème 7 — "Je ne sais pas si mes revenus vont durer"</div>
+  <div class="l-p" style="margin-bottom:0.4rem;"><span class="l-bold">La réalité :</span> L'affiliation seule n'est pas un business — c'est un accélérateur. Sans stratégie à long terme, les revenus plafonnent.</div>
+  <div class="l-p" style="margin-bottom:0;"><span class="l-bold">La solution :</span> Utilise Novatrade comme tremplin (Modules 1-8), puis reinvestis dans le e-commerce (Module 10). Construis deux flux d'income : l'affiliation qui paie maintenant, le e-commerce qui paie demain.</div>
+</div>
+<div class="l-highlight">
+  <div class="l-highlight-title">🧠 La vérité que personne ne dit</div>
+  <div class="l-highlight-text">Le problème n'est jamais la plateforme. Le problème c'est presque toujours le manque de régularité, de patience et de méthode. Tu as maintenant la méthode. Le reste dépend de toi.</div>
+</div>
+<div class="notes-wrap">
+  <div class="notes-header"><span class="notes-icon">📝</span><span class="notes-title">Mes notes — Module 11</span></div>
+  <textarea class="notes-input" id="note-10-0" placeholder="Quel problème te touche le plus et comment tu vas le résoudre ?"></textarea>
+  <br/><button class="notes-save" onclick="saveNote('10-0')">Sauvegarder</button>
+  <span class="notes-saved" id="ns-10-0">✅ Sauvegardé</span>
+</div>`
+    }]
+  }
+
+];
+
+// ═══════════════════════════════════
+// QUIZ DATA — 1 quiz par module
+// ═══════════════════════════════════
+var QUIZZES = [
+  { // Module 1: TikTok & affiliation
+    questions:[
+      {q:"Sur TikTok, avec 0 abonné, une bonne vidéo peut-elle toucher des milliers de personnes ?",
+       opts:["Non, il faut au moins 500 abonnés","Oui, si elle génère assez d'engagement","Seulement avec des hashtags payants","Uniquement avec un compte Creator certifié"],ans:1},
+      {q:"Combien de niveaux de commissions le système Novatrade propose-t-il ?",
+       opts:["1 niveau","2 niveaux","3 niveaux","5 niveaux"],ans:2},
+      {q:"À quel premier groupe test TikTok montre-t-il ta vidéo ?",
+       opts:["20 personnes","200 personnes","2 000 personnes","20 000 personnes"],ans:1},
+      {q:"Le marketing d'affiliation, c'est...",
+       opts:["Créer tes propres produits à vendre","Payer pour promouvoir tes vidéos","Recommander un produit et toucher une commission","Copier les vidéos virales d'autres créateurs"],ans:2}
+    ]
+  },
+  { // Module 2: Présence TikTok
+    questions:[
+      {q:"Quel type de compte TikTok donne accès aux analytics (statistiques de tes vidéos) ?",
+       opts:["Compte personnel classique","Compte Business","Compte Creator","Compte Vérification bleue"],ans:2},
+      {q:"Pourquoi utiliser un vrai visage humain en photo de profil plutôt qu'un logo ?",
+       opts:["C'est une obligation TikTok","Cela génère ~40% plus de confiance et de follows","Les logos sont techniquement interdits","Pour paraître plus professionnel"],ans:1},
+      {q:"Un bon nom d'utilisateur pour Novatrade doit être...",
+       opts:["Long et très descriptif","Avec des chiffres aléatoires","Simple, mémorable et lié à ta niche","Identique à ton vrai nom complet"],ans:2}
+    ]
+  },
+  { // Module 3: 5 piliers de contenu
+    questions:[
+      {q:"Quel pilier consiste à répondre aux doutes et objections des sceptiques ?",
+       opts:["Éducation","Storytelling","Démystification","Coulisses"],ans:2},
+      {q:"Selon la règle des 5 piliers, tu ne dois jamais rester plus de combien de jours sur le même pilier ?",
+       opts:["1 jour","2 jours","5 jours","1 semaine"],ans:1},
+      {q:"Le pilier 'Coulisses' sert principalement à...",
+       opts:["Augmenter rapidement tes ventes","Montrer ta vie et créer une connexion humaine authentique","Prouver que Novatrade n'est pas une arnaque","Éduquer sur les commissions"],ans:1}
+    ]
+  },
+  { // Module 4: Format de vidéos
+    questions:[
+      {q:"Qu'est-ce qu'un 'hook' au sens TikTok du terme ?",
+       opts:["Le filtre visuel appliqué à la vidéo","La durée totale de la vidéo","L'accroche des premières secondes qui capte l'attention","Le nombre de hashtags utilisés"],ans:2},
+      {q:"Les 3 premières secondes d'une vidéo TikTok déterminent combien de % de ta portée ?",
+       opts:["20%","50%","80%","100%"],ans:2},
+      {q:"Un commentaire TikTok vaut combien de fois plus qu'un simple like pour l'algorithme ?",
+       opts:["2 fois","5 fois","10 fois","20 fois"],ans:2}
+    ]
+  },
+  { // Module 5: Plan 30 jours
+    questions:[
+      {q:"Combien de vidéos par jour recommande-t-on de poster au minimum pour débuter ?",
+       opts:["5 vidéos/jour","1-2 vidéos/jour","1 vidéo/semaine","10 vidéos/jour"],ans:1},
+      {q:"Que faire impérativement dans la 1ère heure après avoir posté une vidéo ?",
+       opts:["Supprimer si moins de 100 vues","Repost immédiatement la même vidéo","Répondre à tous les commentaires pour booster l'algo","Désactiver les commentaires"],ans:2},
+      {q:"Pourquoi tenir 30 jours est-il si important ?",
+       opts:["Pour débloquer la monétisation TikTok","Parce que 80% des gens abandonnent avant J21 — ceux qui tiennent passent un cap majeur","Pour avoir plus de followers que la concurrence","Parce que l'algorithme change après 30 jours"],ans:1}
+    ]
+  },
+  { // Module 6: Tunnel de conversion
+    questions:[
+      {q:"Quel est le tunnel de conversion Novatrade en 5 étapes dans l'ordre correct ?",
+       opts:["Post → Like → Commentaire → Inscription → Commission","Vidéo vue → Profil visité → DM → Explication → Inscription 4500F","TikTok → Instagram → WhatsApp → Appel → Paiement","Pub → Réaction → Partage → Invitation → Accès"],ans:1},
+      {q:"Quel CTA (appel à l'action) fonctionne le mieux en fin de vidéo ?",
+       opts:["'Abonne-toi pour voir mes prochaines vidéos'","'Commente NOVATRADE et je t'envoie les infos en DM'","'Like si tu veux en savoir plus'","'Partage cette vidéo à tous tes amis'"],ans:1},
+      {q:"Selon les 4 règles mentales, quelle affirmation est correcte ?",
+       opts:["'1 vidéo nulle peut tuer définitivement ton compte'","'Tu vends un programme, pas une transformation'","'1 vidéo nulle ne tue pas ton compte. 0 vidéo oui.'","'Attends d'avoir 1 000 abonnés avant de prospecter'"],ans:2}
+    ]
+  },
+  { // Module 7: Commentaires & DMs
+    questions:[
+      {q:"Comment répondre à un commentaire agressif 'C'est une arnaque, méfiez-vous !' ?",
+       opts:["Supprimer le commentaire immédiatement","Bloquer l'utilisateur sans répondre","Répondre calmement, expliquer concrètement et inviter en privé","Ignorer et ne pas répondre du tout"],ans:2},
+      {q:"Pourquoi répondre publiquement et en détail aux commentaires est-il stratégique ?",
+       opts:["Pour avoir plus de likes sur ta vidéo","Ta réponse est lue par TOUS les autres spectateurs = pub gratuite","TikTok te récompense directement avec plus de vues","Pour montrer que tu es un créateur actif"],ans:1},
+      {q:"Que signifie la 'règle des 60 minutes' après avoir posté ?",
+       opts:["Poster une nouvelle vidéo toutes les 60 minutes","Répondre à tous tes commentaires dans l'heure qui suit la publication","Analyser tes analytics après 1 heure de diffusion","Envoyer 60 DMs par jour minimum"],ans:1}
+    ]
+  },
+  { // Module 8: Novatrade expliqué
+    questions:[
+      {q:"Quel est le prix d'accès complet à la plateforme Novatrade ?",
+       opts:["2 000 FCFA","3 500 FCFA","4 500 FCFA","10 000 FCFA"],ans:2},
+      {q:"Quelle est la commission de Niveau 1 (invitation directe) par inscription ?",
+       opts:["700 FCFA","1 000 FCFA","2 000 FCFA","3 000 FCFA"],ans:2},
+      {q:"Dès combien d'invitations récupères-tu entièrement ta mise de 4 500 FCFA ?",
+       opts:["Dès la 1ère invitation","Après 2 invitations","À partir de 3 invitations","Après 5 invitations"],ans:2}
+    ]
+  },
+  { // Module 9: E-commerce
+    questions:[
+      {q:"Avec combien d'invitations Novatrade peux-tu financer le démarrage d'une boutique Shopify ?",
+       opts:["5 invitations (~10 000F)","10 invitations (~20 000F)","50 invitations (~100 000F)","100 invitations seulement"],ans:1},
+      {q:"Quelle application automatise les commandes AliExpress sur Shopify ?",
+       opts:["Parcel Panel","AutoDS","Meta Ads Manager","Minea"],ans:1},
+      {q:"Qu'est-ce qu'un 'produit gagnant' pour le dropshipping TikTok ?",
+       opts:["Un produit très connu et populaire","Un produit qui résout un problème ou impressionne visuellement","N'importe quel produit avec une grande marge","Un produit que tu aimes personnellement"],ans:1}
+    ]
+  },
+  { // Module 10: Problèmes affiliés
+    questions:[
+      {q:"Quel est le problème numéro 1 qui fait échouer 80% des affiliés Novatrade ?",
+       opts:["Le manque de budget pour les publicités","Le manque de réseau social au départ","Le manque de régularité et de discipline sur la durée","La méfiance généralisée des gens envers Novatrade"],ans:2},
+      {q:"Que faut-il faire impérativement quand tes filleuls ne travaillent pas ?",
+       opts:["Les supprimer de ton réseau et recruter à nouveau","Baisser tes propres objectifs en conséquence","Les former, organiser un appel de 20 min avec chaque nouveau membre","Attendre patiemment qu'ils se motivent seuls"],ans:2},
+      {q:"Quelle est la bonne façon d'utiliser Novatrade à long terme ?",
+       opts:["Comme seule et unique source de revenus permanente","Comme tremplin vers d'autres projets comme le e-commerce","Pour remplacer entièrement un emploi classique dès le premier mois","Uniquement pour des revenus totalement passifs sans effort"],ans:1}
+    ]
+  },
+  { // Module 11: Commentaires & DMs (second quiz for module index 10)
+    questions:[
+      {q:"Quelle est la structure d'un bon DM de prospection NovaTrade ?",
+       opts:["Envoyer directement les infos et le lien d'inscription","Connexion → Valeur → Proposition → Fermeture","Copier-coller le même message à tout le monde","Commencer par demander si la personne a de l'argent"],ans:1},
+      {q:"Pourquoi ne faut-il PAS envoyer les infographies officielles Novatrade en premier message ?",
+       opts:["Car elles ne sont pas officiellement approuvées","La relation d'abord — envoyer les documents trop tôt fait fuir les prospects","Car c'est interdit par la plateforme TikTok","Parce qu'elles ne sont pas assez professionnelles"],ans:1},
+      {q:"Comment répondre à l'objection 'c'est trop cher, 4 500 FCFA' ?",
+       opts:["Baisser le prix ou offrir une réduction","Reframer : c'est un investissement récupérable dès 3 invitations","Promettre des résultats garantis rapides","Ignorer l'objection et forcer la vente"],ans:1}
+    ]
+  }
+];
+
+
+</script>
+
+<script>
+// ── PARTICLES ──
+(function(){
+  var c=document.getElementById('cvParts');
+  if(!c)return;
+  var cols=['rgba(79,126,247,','rgba(139,92,246,','rgba(127,163,255,'];
+  for(var i=0;i<20;i++){
+    var p=document.createElement('div');p.className='cv-p';
+    var s=Math.random()*5+2;
+    var col=cols[Math.floor(Math.random()*cols.length)];
+    p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;background:'+col+(Math.random()*.1+.03)+');animation-duration:'+(Math.random()*9+5)+'s;animation-delay:'+(Math.random()*5)+'s;';
+    c.appendChild(p);
+  }
+})();
+
+// ── PERSISTENCE ──
+function saveState(){
+  try{
+    var data={name:S.name,email:S.email||'',done:S.done,notes:S.notes,exos:S.exos,ver:3};
+    localStorage.setItem('nt_ebook_v3', JSON.stringify(data));
+  }catch(e){}
+}
+function loadState(){
+  try{
+    var raw=localStorage.getItem('nt_ebook_v3');
+    if(!raw)return;
+    var d=JSON.parse(raw);
+    if(d.ver===3){
+      S.name=d.name||'';
+      S.email=d.email||'';
+      S.done=d.done||[];
+      S.notes=d.notes||{};
+      S.exos=d.exos||{};
+    }
+  }catch(e){}
+}
+// ── STATE ──
+var S={name:'',email:'',done:[],cur:{mod:0,les:0},notes:{},exos:{}};
+loadState();
+// Returning user = a les deux
+if(S.name && S.email){
+  document.addEventListener('DOMContentLoaded',function(){
+    renderTOC();
+    goTo('s-toc');
+  });
+}
+
+// ── NAV ──
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById(id);
+  if(el)el.classList.add('active');
+  window.scrollTo(0,0);
+  syncProgress();
+}
+
+// ── PROGRESS ──
+function syncProgress(){
+  var pct=MODULES.length?Math.round((S.done.length/MODULES.length)*100):0;
+  var f=document.getElementById('gfill');if(f)f.style.width=pct+'%';
+  if(pct>0){
+    var chip=document.getElementById('gchip');
+    if(chip){chip.textContent=pct+'%';chip.classList.add('on');setTimeout(function(){chip.classList.remove('on');},2200);}
+  }
+}
+
+// ── COVER ──
+function startCover(){
+  var n=document.getElementById('cvName');
+  var e=document.getElementById('cvEmail');
+  var err=document.getElementById('cvErr');
+  var name=(n&&n.value.trim())?n.value.trim():'';
+  var email=(e&&e.value.trim())?e.value.trim():'';
+  var reEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!name){
+    err.textContent='⚠️ Entre ton prénom pour continuer.';
+    err.style.display='block';
+    if(n)n.focus();return;
+  }
+  if(!email||!reEmail.test(email)){
+    err.textContent='⚠️ Entre un email valide (ex: toi@gmail.com).';
+    err.style.display='block';
+    if(e)e.focus();return;
+  }
+  err.style.display='none';
+  S.name=name;S.email=email;
+  saveState();renderTOC();goTo('s-toc');
+}
+
+// ── TOC ──
+function renderTOC(){
+  var g=document.getElementById('tocGreet');
+  if(g)g.textContent='👋 Bonjour '+S.name+' !';
+  var mc=document.getElementById('tocModCount');
+  if(mc)mc.textContent=MODULES.length+' modules · Exercices pratiques · Certificat de complétion';
+  var mc=document.getElementById('tocModCount');
+  if(mc)mc.textContent=MODULES.length+' modules · Exercices pratiques · Certificat';
+  var pct=MODULES.length?Math.round((S.done.length/MODULES.length)*100):0;
+  var pp=document.getElementById('tocPct');if(pp)pp.textContent=pct+'%';
+  var pf=document.getElementById('tocFill');if(pf)pf.style.width=pct+'%';
+  var html='';
+  MODULES.forEach(function(m,i){
+    var done=S.done.indexOf(i)>-1;
+    var locked=i>0&&!done&&i>maxUnlocked();
+    var cls='toc-row'+(done?' done':locked?' locked':'');
+    html+='<div class="'+cls+'" onclick="tocOpen('+i+')">';
+    html+='<div class="toc-num">'+(done?'✓':locked?'🔒':(i+1))+'</div>';
+    html+='<div class="toc-info"><div class="toc-mod-lbl">Module '+(i+1)+' / '+MODULES.length+'</div>';
+    html+='<div class="toc-mod-name">'+m.icon+' '+m.name+'</div>';
+    html+='<div class="toc-mod-meta">'+m.lessons.length+' leçon'+(m.lessons.length>1?'s':'')+' · '+m.desc+'</div></div>';
+    html+='<div class="toc-arr">'+(done?'✓':locked?'':'→')+'</div>';
+    if(done)html+='<div class="toc-strip"></div>';
+    html+='</div>';
+  });
+  var tl=document.getElementById('tocList');if(tl)tl.innerHTML=html;
+}
+
+function tocOpen(i){
+  var locked=i>0&&S.done.indexOf(i-1)===-1&&i>maxUnlocked();
+  if(locked)return;
+  S.cur={mod:i,les:0};
+  renderLesson();goTo('s-lesson');
+}
+
+function maxUnlocked(){
+  var m=0;
+  MODULES.forEach(function(_,i){if(S.done.indexOf(i)>-1)m=i+1;});
+  return m;
+}
+
+// ── LESSON ──
+function renderLesson(){
+  var mod=MODULES[S.cur.mod];
+  var les=mod.lessons[S.cur.les];
+  var lbl=document.getElementById('lesModLbl');
+  if(lbl)lbl.textContent='Module '+(S.cur.mod+1)+' — '+mod.name;
+  var tit=document.getElementById('lesTitle');
+  if(tit)tit.textContent=les.title;
+  var bod=document.getElementById('lesBody');
+  if(bod){bod.innerHTML=les.content;restoreInputs();}
+  var last=S.cur.les===mod.lessons.length-1;
+  var nx=document.getElementById('btnNext');
+  if(nx){
+    if(last){nx.className='nav-finish';nx.textContent=S.cur.mod===MODULES.length-1?'🏆 Terminer la formation →':'✓ Continuer →';}
+    else{nx.className='nav-next';nx.textContent='Leçon suivante →';}
+  }
+  var pv=document.getElementById('btnPrev');
+  if(pv)pv.style.display=(S.cur.les===0&&S.cur.mod===0)?'none':'';
+  window.scrollTo(0,0);
+}
+
+function nextLesson(){
+  var mod=MODULES[S.cur.mod];
+  if(S.cur.les<mod.lessons.length-1){
+    S.cur.les++;renderLesson();
+  } else {
+    // Last lesson of module → trigger quiz
+    showQuiz(S.cur.mod);
+  }
+}
+
+function prevLesson(){
+  if(S.cur.les>0){S.cur.les--;}
+  else if(S.cur.mod>0){S.cur.mod--;S.cur.les=MODULES[S.cur.mod].lessons.length-1;}
+  renderLesson();
+}
+
+// ── CERTIFICATE ──
+function showCert(){
+  var d=new Date();
+  var el=document.getElementById('certDate');
+  if(el)el.textContent='Complété le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  var rn=document.getElementById('certName');if(rn)rn.textContent=S.name||'Apprenant';
+  var sc=document.getElementById('certScore');if(sc)sc.textContent='✅ '+S.done.length+' / '+MODULES.length+' modules validés';
+  var cd=document.getElementById('certDetails');if(cd)cd.textContent=MODULES.length+' modules · Exercices pratiques · Marketing d'affiliation';
+  confetti();
+  goTo('s-complete');
+}
+
+// ── NOTES & EXOS ──
+function saveNote(k){
+  var el=document.getElementById('note-'+k);if(!el)return;
+  S.notes[k]=el.value;saveState();
+  var ok=document.getElementById('ns-'+k);
+  if(ok){ok.style.display='inline';setTimeout(function(){ok.style.display='none';},2000);}
+}
+
+function saveExo(k){
+  var vals=[];
+  [k,k+'a',k+'b'].forEach(function(id){var e=document.getElementById('exo-'+id);if(e&&e.value)vals.push(e.value);});
+  S.exos[k]=vals.join('\n');saveState();
+  var ok=document.getElementById('ok-'+k);
+  if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},3000);}
+}
+
+function restoreInputs(){
+  Object.keys(S.notes).forEach(function(k){var e=document.getElementById('note-'+k);if(e)e.value=S.notes[k];});
+  Object.keys(S.exos).forEach(function(k){var e=document.getElementById('exo-'+k);if(e)e.value=S.exos[k];});
+}
+
+function openNotes(){
+  var html='';
+  MODULES.forEach(function(m,i){
+    html+='<div class="notes-mod-block"><div class="nmb-title">'+m.icon+' Module '+(i+1)+' — '+m.name+'</div>';
+    var any=false;
+    m.lessons.forEach(function(l,j){
+      var k=i+'-'+j;
+      if(S.notes[k]&&S.notes[k].trim()){
+        html+='<div style="font-size:.67rem;color:var(--muted2);margin-bottom:.22rem;">Leçon '+(j+1)+' — '+l.title+'</div>';
+        html+='<div class="nmb-text">'+S.notes[k].replace(/\n/g,'<br/>')+'</div>';
+        html+='<div style="height:1px;background:var(--border);margin:.65rem 0;"></div>';
+        any=true;
+      }
+    });
+    if(!any)html+='<div class="nmb-empty">Aucune note pour ce module.</div>';
+    html+='</div>';
+  });
+  var nl=document.getElementById('notesList');if(nl)nl.innerHTML=html;
+  goTo('s-notes');
+}
+
+function restart(){
+  S={name:S.name,email:S.email||'',done:[],cur:{mod:0,les:0},notes:{},exos:{}};
+  saveState();renderTOC();goTo('s-toc');
+}
+
+// ── ENTER KEY sur cover ──
+(function(){
+  function onEnter(e){if(e.key==='Enter'){e.preventDefault();startCover();}}
+  ['cvName','cvEmail'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('keydown',onEnter);
+  });
+})();
+
+// ── CONFETTI LÉGER ──
+function confetti(){
+  var colors=['#4F7EF7','#8B5CF6','#1FCE7C','#E8B94F','#FF4D6A'];
+  for(var i=0;i<55;i++){(function(i){
+    setTimeout(function(){
+      var d=document.createElement('div');
+      d.style.cssText='position:fixed;top:-8px;left:'+(Math.random()*100)+'vw;width:'+(Math.random()*7+4)+'px;height:'+(Math.random()*7+4)+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';border-radius:50%;z-index:9999;pointer-events:none;animation:cffall '+(Math.random()*2+1.5)+'s linear forwards;';
+      document.body.appendChild(d);
+      setTimeout(function(){d.remove();},3500);
+    },i*42);
+  })(i);}
+}
+
+// ── IMPRIMER CERTIFICAT ──
+function printCert(){window.print();}
+
+// ── QUIZ ──
+var QUIZ_STATE={modIdx:0,answers:{},submitted:false};
+
+function showQuiz(modIdx){
+  var q=QUIZZES[modIdx];
+  if(!q){
+    // No quiz for this module — mark done directly
+    completeMod(modIdx);return;
+  }
+  QUIZ_STATE={modIdx:modIdx,answers:{},submitted:false};
+  var lbl=document.getElementById('quizModLabel');
+  if(lbl)lbl.textContent='Module '+(modIdx+1)+' — '+MODULES[modIdx].name;
+  var sub=document.getElementById('quizIntroSub');
+  if(sub)sub.textContent='Réponds correctement à '+Math.ceil(q.questions.length*0.67)+'/'+q.questions.length+' questions minimum pour valider ce module.';
+  var container=document.getElementById('quizQuestions');
+  if(!container)return;
+  var html='';
+  q.questions.forEach(function(qu,qi){
+    html+='<div class="quiz-q-block" id="quiz-q-'+qi+'">';
+    html+='<div class="quiz-q-num">Question '+(qi+1)+' / '+q.questions.length+'</div>';
+    html+='<div class="quiz-q-text">'+qu.q+'</div>';
+    html+='<div class="quiz-opts" id="quiz-opts-'+qi+'">';
+    qu.opts.forEach(function(opt,oi){
+      html+='<div class="quiz-opt" id="quiz-opt-'+qi+'-'+oi+'" onclick="selectOpt('+qi+','+oi+')">';
+      html+='<div class="quiz-opt-radio"></div>';
+      html+='<div class="quiz-opt-text">'+opt+'</div>';
+      html+='</div>';
+    });
+    html+='</div></div>';
+  });
+  container.innerHTML=html;
+  // Reset result and submit button
+  var res=document.getElementById('quizResult');
+  if(res){res.className='quiz-result';res.style.display='none';}
+  var btn=document.getElementById('quizSubmitBtn');
+  if(btn){btn.disabled=true;btn.style.display='block';btn.textContent='Valider mes réponses →';}
+  document.getElementById('quizBackBtn').onclick=function(){goTo('s-lesson');};
+  goTo('s-quiz');
+  window.scrollTo(0,0);
+}
+
+function selectOpt(qi,oi){
+  if(QUIZ_STATE.submitted)return;
+  var q=QUIZZES[QUIZ_STATE.modIdx];
+  // Deselect prev for this question
+  q.questions[qi].opts.forEach(function(_,prev){
+    var el=document.getElementById('quiz-opt-'+qi+'-'+prev);
+    if(el)el.classList.remove('selected');
+  });
+  var el=document.getElementById('quiz-opt-'+qi+'-'+oi);
+  if(el)el.classList.add('selected');
+  QUIZ_STATE.answers[qi]=oi;
+  var block=document.getElementById('quiz-q-'+qi);
+  if(block)block.classList.add('answered');
+  // Enable submit when all answered
+  var q2=QUIZZES[QUIZ_STATE.modIdx];
+  if(Object.keys(QUIZ_STATE.answers).length===q2.questions.length){
+    var btn=document.getElementById('quizSubmitBtn');
+    if(btn)btn.disabled=false;
+  }
+}
+
+function submitQuiz(){
+  if(QUIZ_STATE.submitted)return;
+  QUIZ_STATE.submitted=true;
+  var q=QUIZZES[QUIZ_STATE.modIdx];
+  var score=0;
+  q.questions.forEach(function(qu,qi){
+    var chosen=QUIZ_STATE.answers[qi];
+    var correct=qu.ans;
+    // Color options
+    qu.opts.forEach(function(_,oi){
+      var el=document.getElementById('quiz-opt-'+qi+'-'+oi);
+      if(!el)return;
+      if(oi===correct){el.classList.add('correct');el.classList.remove('selected');}
+      else if(oi===chosen&&chosen!==correct){el.classList.add('wrong');el.classList.remove('selected');}
+    });
+    if(chosen===correct)score++;
+  });
+  var pass=score>=Math.ceil(q.questions.length*0.67);
+  var result=document.getElementById('quizResult');
+  if(!result)return;
+  result.style.display='block';
+  result.className='quiz-result show '+(pass?'pass':'fail');
+  document.getElementById('quizResIcon').textContent=pass?'🏆':'💪';
+  document.getElementById('quizResTitle').textContent=pass?'Module validé !':'Pas tout à fait…';
+  document.getElementById('quizResScore').textContent=score+' / '+q.questions.length+' bonne'+(score>1?'s':'')+' réponse'+(score>1?'s':'')+(pass?' — Excellent travail !':' — Relis le module et réessaie.');
+  var btn=document.getElementById('quizResBtn');
+  var submitBtn=document.getElementById('quizSubmitBtn');
+  if(submitBtn)submitBtn.style.display='none';
+  if(pass){
+    btn.className='quiz-result-btn go';
+    btn.textContent='Continuer la formation →';
+    btn.onclick=function(){completeMod(QUIZ_STATE.modIdx);};
+  } else {
+    btn.className='quiz-result-btn retry';
+    btn.textContent='↺ Réessayer le quiz';
+    btn.onclick=function(){showQuiz(QUIZ_STATE.modIdx);};
+  }
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+function completeMod(modIdx){
+  if(S.done.indexOf(modIdx)===-1)S.done.push(modIdx);
+  saveState();syncProgress();
+  if(modIdx===MODULES.length-1){showCert();}
+  else{
+    S.cur.mod=modIdx+1;S.cur.les=0;
+    renderTOC();renderLesson();goTo('s-toc');
+  }
+}
+
+
+</script>
+</body>
+</html>
